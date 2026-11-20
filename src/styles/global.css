@@ -1128,7 +1128,68 @@ ul {
   color: var(--muted);
 }
 
+.project-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-card__certs {
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.project-card__certs-label {
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.project-card__cert-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.project-card__cert-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--tag-border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.project-card__cert-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.project-card__cert-issuer {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   margin-top: 4px;
 }
 

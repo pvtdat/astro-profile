@@ -1,58 +1,144 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { loadVisitStats } from "@/lib/goatcounter";
 import { PlusIcon } from "@/components/icon";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
-  const { data: certifications, error } = await supabase
-    .from("certifications")
-    .select("published, featured");
-  const total = certifications?.length ?? 0;
-  const published =
+  const [
+    { data: certifications, error: certError },
+    { data: projects, error: projectError },
+    visitStats,
+  ] = await Promise.all([
+    supabase.from("certifications").select("published, featured"),
+    supabase.from("projects").select("published, featured"),
+    loadVisitStats(),
+  ]);
+
+  const totalCerts = certifications?.length ?? 0;
+  const publishedCerts =
     certifications?.filter((item) => item.published).length ?? 0;
-  const featured = certifications?.filter((item) => item.featured).length ?? 0;
-  const metrics = [
-    ["Total certifications", total],
-    ["Published", published],
-    ["Drafts", total - published],
-    ["Featured", featured],
+  const featuredCerts =
+    certifications?.filter((item) => item.featured).length ?? 0;
+
+  const totalProjects = projects?.length ?? 0;
+  const publishedProjects =
+    projects?.filter((item) => item.published).length ?? 0;
+  const featuredProjects =
+    projects?.filter((item) => item.featured).length ?? 0;
+
+  const certMetrics = [
+    ["Total certifications", totalCerts],
+    ["Published", publishedCerts],
+    ["Drafts", totalCerts - publishedCerts],
+    ["Featured", featuredCerts],
+  ];
+
+  const projectMetrics = [
+    ["Total projects", totalProjects],
+    ["Published", publishedProjects],
+    ["Drafts", totalProjects - publishedProjects],
+    ["Featured", featuredProjects],
   ];
 
   return (
-    <section>
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+    <section className="space-y-10">
+      <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <p className="display mb-3 text-xs uppercase tracking-[0.2em] text-moss">
             Overview
           </p>
           <h1 className="text-4xl font-extrabold tracking-tight">Dashboard</h1>
         </div>
-        <Link
-          href="/certifications/new"
-          className="flex flex-row gap-2 bg-ink px-4 py-3 text-sm font-bold text-white hover:bg-moss"
-        >
-          <PlusIcon /> <span>Add certification</span>
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/certifications/new"
+            className="flex flex-row gap-2 bg-ink px-4 py-3 text-sm font-bold text-white hover:bg-moss"
+          >
+            <PlusIcon /> <span>Add certification</span>
+          </Link>
+          <Link
+            href="/projects/new"
+            className="flex flex-row gap-2 border border-ink bg-white px-4 py-3 text-sm font-bold text-ink hover:border-moss hover:text-moss"
+          >
+            <PlusIcon /> <span>Add project</span>
+          </Link>
+        </div>
       </div>
-      {error ? (
-        <p className="border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          Failed to load certifications.
-        </p>
-      ) : (
+
+      <div>
+        <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
+          Traffic (GoatCounter)
+        </h2>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {metrics.map(([label, value]) => (
+          {visitStats.map((stat) => (
             <div
-              key={label}
+              key={stat.path}
               className="border border-[var(--line)] bg-white p-6"
             >
-              <p className="display text-4xl text-moss">{value}</p>
+              <p className="display text-4xl text-moss">{stat.count}</p>
               <p className="mt-4 text-sm font-semibold text-slate-600">
-                {label}
+                {stat.label}
+              </p>
+              <p className="mt-1 truncate text-xs text-slate-400">
+                {stat.path}
               </p>
             </div>
           ))}
         </div>
-      )}
+      </div>
+
+      <div>
+        <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
+          Certifications
+        </h2>
+        {certError ? (
+          <p className="border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+            Failed to load certifications.
+          </p>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {certMetrics.map(([label, value]) => (
+              <div
+                key={label}
+                className="border border-[var(--line)] bg-white p-6"
+              >
+                <p className="display text-4xl text-moss">{value}</p>
+                <p className="mt-4 text-sm font-semibold text-slate-600">
+                  {label}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div>
+        <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
+          Projects
+        </h2>
+        {projectError ? (
+          <p className="border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            Projects table not ready yet. Run{" "}
+            <code>supabase/migrations/004_projects_and_project_certifications.sql</code>{" "}
+            in Supabase SQL Editor.
+          </p>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {projectMetrics.map(([label, value]) => (
+              <div
+                key={label}
+                className="border border-[var(--line)] bg-white p-6"
+              >
+                <p className="display text-4xl text-moss">{value}</p>
+                <p className="mt-4 text-sm font-semibold text-slate-600">
+                  {label}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

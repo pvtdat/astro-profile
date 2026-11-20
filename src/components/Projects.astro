@@ -1,5 +1,16 @@
 ---
-import { projects } from "../data/projects";
+import { loadProjects } from "../lib/projects";
+
+const base = import.meta.env.BASE_URL;
+const projects = await loadProjects();
+
+const toIssuerAnchor = (issuer: string) => {
+  const slug = issuer
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+  return `${base}certificates/#issuer-${slug}`;
+};
 ---
 
 <section id="projects" class="section">
@@ -19,14 +30,42 @@ import { projects } from "../data/projects";
               ))}
             </div>
 
-            <ul class="tag-list" aria-label={`Công nghệ của ${project.name}`}>
-              {project.technologies.map((technology) => (
-                <li>{technology}</li>
-              ))}
-            </ul>
+            <div class="project-card__meta">
+              <ul class="tag-list" aria-label={`Công nghệ của ${project.name}`}>
+                {project.technologies.map((technology) => (
+                  <li>{technology}</li>
+                ))}
+              </ul>
 
-            {project.repository ||
-              (project.demo && (
+              {project.relatedCertificates &&
+                project.relatedCertificates.length > 0 && (
+                  <div class="project-card__certs">
+                    <p class="project-card__certs-label">Chứng chỉ liên quan</p>
+                    <ul
+                      class="project-card__cert-list"
+                      aria-label={`Chứng chỉ liên quan của ${project.name}`}
+                    >
+                      {project.relatedCertificates.map((cert) => (
+                        <li>
+                          <a
+                            class="project-card__cert-pill"
+                            href={toIssuerAnchor(cert.issuer)}
+                            title={`${cert.title} (${cert.issuer})`}
+                          >
+                            <span class="project-card__cert-title">
+                              {cert.title}
+                            </span>
+                            <span class="project-card__cert-issuer">
+                              {cert.issuer}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+              {(project.repository || project.demo) && (
                 <div class="project-card__links">
                   {project.repository && (
                     <a
@@ -48,7 +87,8 @@ import { projects } from "../data/projects";
                     </a>
                   )}
                 </div>
-              ))}
+              )}
+            </div>
           </article>
         ))
       }

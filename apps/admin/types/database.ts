@@ -21,6 +21,29 @@ export type CertificationInput = Omit<
   "id" | "created_at" | "updated_at"
 >;
 
+export type Project = {
+  id: string;
+  name: string;
+  role: string;
+  description: string[];
+  technologies: string[];
+  repository_url: string | null;
+  demo_url: string | null;
+  featured: boolean;
+  display_order: number;
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ProjectInput = Omit<Project, "id" | "created_at" | "updated_at">;
+
+export type ProjectCertification = {
+  project_id: string;
+  certification_id: string;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -30,6 +53,39 @@ export type Database = {
           Pick<CertificationInput, "title" | "issuer">;
         Update: Partial<CertificationInput>;
         Relationships: [];
+      };
+      projects: {
+        Row: Project;
+        Insert: Partial<ProjectInput> & Pick<ProjectInput, "name" | "role">;
+        Update: Partial<ProjectInput>;
+        Relationships: [];
+      };
+      project_certifications: {
+        Row: ProjectCertification;
+        Insert: {
+          project_id: string;
+          certification_id: string;
+        };
+        Update: {
+          project_id?: string;
+          certification_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_certifications_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_certifications_certification_id_fkey";
+            columns: ["certification_id"];
+            isOneToOne: false;
+            referencedRelation: "certifications";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       profiles: {
         Row: {

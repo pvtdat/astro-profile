@@ -1,10 +1,21 @@
+export interface RelatedCertificate {
+  id?: string;
+  title: string;
+  issuer: string;
+  credentialUrl?: string;
+}
+
 export interface Project {
+  id?: string;
   name: string;
   role: string;
   description: string[];
   technologies: string[];
   repository?: string;
   demo?: string;
+  featured?: boolean;
+  displayOrder?: number;
+  relatedCertificates?: RelatedCertificate[];
 }
 
 export const projects: Project[] = [
