@@ -40,7 +40,7 @@ export const experiences: ExperienceItem[] = [
       "Thiết kế **RESTful API** và tích hợp **GraphQL** cho các hệ thống web.",
       "Thực hiện kiểm thử hiệu năng với **K6** nhằm đánh giá khả năng chịu tải của hệ thống.",
       "Phân tích dữ liệu bằng **PySpark** và xây dựng báo cáo trực quan.",
-      "Nghiên cứu và triển khai các mô hình **Object Detection** bằng **YOLO11** và **OpenCV** cho bài toán y tế.",
+      "Nghiên cứu và phát triển các giải pháp **Computer Vision** sử dụng **YOLO11**, **YOLO Pose** và **OpenCV** cho các bài toán phân tích hình ảnh và video, bao gồm **Object Detection**, **Pose Estimation** và **Object Tracking**."
     ],
     logo: {
       src: "experience/dxp-software.png",
