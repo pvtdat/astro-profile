@@ -4,9 +4,9 @@ import { profile } from "../data/profile";
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="site-footer font-manrope">
-  <div class="container site-footer__content">
-    <p>
+<footer class="site-footer py-7 border-t border-border bg-[var(--footer-bg)] font-manrope transition-[background-color,border-color] duration-300">
+  <div class="site-container flex max-[680px]:flex-col max-[680px]:items-start items-center justify-between gap-5 text-muted text-[0.94rem]">
+    <p class="m-0">
       © {currentYear}
       {profile.name}. All rights reserved.
     </p>

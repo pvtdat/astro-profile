@@ -67,28 +67,35 @@ const uniqueIssuers = issuerGroups.length;
   title={`Certificates | ${profile.name}`}
   description={`Các chứng chỉ và thành tựu chuyên môn của ${profile.name}.`}
 >
-  <header class="site-header certificate-header">
-    <nav class="container navigation" aria-label="Điều hướng chính">
-      <a class="logo" href={base} aria-label="Về trang chủ">
-        <span class="logo__text">
-          <strong>Dat Pham</strong>
-          <span>Software Engineer</span>
+  <header class="sticky top-0 z-[100] bg-[var(--header-bg)] border-b border-[var(--header-border)] backdrop-blur-[18px] transition-[background-color,border-color] duration-300">
+    <nav class="site-container flex items-center justify-between gap-[18px] min-h-[76px] max-[680px]:min-h-[68px]" aria-label="Điều hướng chính">
+      <a class="inline-flex items-center gap-3.5 min-w-0" href={base} aria-label="Về trang chủ">
+        <span class="grid gap-0.5">
+          <strong class="text-[0.98rem] font-extrabold leading-[1.1]">Dat Pham</strong>
+          <span class="text-muted text-[0.82rem] leading-none max-[680px]:hidden">Software Engineer</span>
         </span>
       </a>
 
-      <div class="navigation__cluster">
-        <ul class="navigation__list">
+      <div class="flex items-center gap-4 max-[1024px]:gap-3">
+        <ul class="flex items-center gap-2 list-none max-[900px]:hidden">
           <li class="navigation__item is-active">
-            <a href="#certificate-top" aria-current="page">
+            <a
+              class="relative inline-flex items-center min-h-11 px-4 text-muted text-[0.95rem] font-bold rounded-full transition-[color,background,transform] duration-[180ms] hover:text-text hover:bg-surface-hover"
+              href="#certificate-top"
+              aria-current="page"
+            >
               <span>Chứng chỉ</span>
-              <span class="navigation__highlight" aria-hidden="true"></span>
+              <span
+                class="navigation__highlight absolute inset-x-[22px] bottom-[9px] h-[2px] rounded-full bg-[image:var(--highlight-gradient)] opacity-0 scale-x-[0.8] transition-[opacity,transform] duration-[220ms]"
+                aria-hidden="true"
+              ></span>
             </a>
           </li>
         </ul>
 
         <ThemeToggle id="certificate-theme-toggle" />
 
-        <a class="button button--secondary navigation__cta" href={base}>
+        <a class="btn btn-secondary whitespace-nowrap max-[900px]:hidden" href={base}>
           Về trang chủ
         </a>
       </div>
@@ -96,44 +103,63 @@ const uniqueIssuers = issuerGroups.length;
   </header>
 
   <main id="certificate-top">
-    <section class="certificate-hero container">
-      <div class="certificate-hero__content">
-        <p class="eyebrow">Learning journey</p>
-        <h1>Certificates</h1>
-        <p class="certificate-hero__lead">
+    <section class="site-container grid grid-cols-[minmax(0,1.06fr)_minmax(320px,0.94fr)] max-[680px]:grid-cols-1 gap-[clamp(28px,4vw,54px)] items-start py-[110px] pb-[74px] max-[680px]:pt-[72px] max-[680px]:pb-12">
+      <div class="grid gap-5">
+        <p class="eyebrow mb-0">Learning journey</p>
+        <h1 class="max-w-[8ch] mb-0 text-[clamp(3.4rem,10vw,7.4rem)] tracking-[-0.045em] max-[680px]:leading-[1.04]">
+          Certificates
+        </h1>
+        <p class="max-w-[60ch] mb-0 text-muted text-[1.08rem] max-[680px]:text-base leading-[1.85]">
           Những cột mốc ghi lại quá trình học hỏi, rèn luyện và phát triển
           chuyên môn của tôi.
         </p>
-        <div class="certificate-hero__actions">
-          <a class="button button--primary" href="#certificate-gallery"
+        <div class="flex flex-wrap gap-3 max-[680px]:flex-col">
+          <a class="btn btn-primary" href="#certificate-gallery"
             >Xem danh sách</a
           >
-          <a class="button button--secondary" href="#featured-certificate"
+          <a class="btn btn-secondary" href="#featured-certificate"
             >Chứng chỉ nổi bật</a
           >
         </div>
-        <dl class="certificate-hero__metrics" aria-label="Tổng quan chứng chỉ">
-          <div class="certificate-metric">
-            <dt>{String(certificates.length).padStart(2, "0")}</dt>
-            <dd>Chứng chỉ đã hoàn thành</dd>
+        <dl class="grid grid-cols-3 max-[680px]:grid-cols-1 gap-3.5" aria-label="Tổng quan chứng chỉ">
+          <div class="surface-card grid gap-2 min-h-[132px] max-[680px]:min-h-0 p-5 max-[680px]:p-[18px] rounded-[22px]">
+            <dt class="text-primary font-playfair text-[2rem] max-[480px]:text-[1.8rem] font-bold leading-none">
+              {String(certificates.length).padStart(2, "0")}
+            </dt>
+            <dd class="m-0 text-muted text-[0.84rem] font-bold leading-normal uppercase tracking-[0.08em]">
+              Chứng chỉ đã hoàn thành
+            </dd>
           </div>
-          <div class="certificate-metric">
-            <dt>{latestIssuedYear}</dt>
-            <dd>Năm cập nhật mới nhất</dd>
+          <div class="surface-card grid gap-2 min-h-[132px] max-[680px]:min-h-0 p-5 max-[680px]:p-[18px] rounded-[22px]">
+            <dt class="text-primary font-playfair text-[2rem] max-[480px]:text-[1.8rem] font-bold leading-none">
+              {latestIssuedYear}
+            </dt>
+            <dd class="m-0 text-muted text-[0.84rem] font-bold leading-normal uppercase tracking-[0.08em]">
+              Năm cập nhật mới nhất
+            </dd>
           </div>
-          <div class="certificate-metric">
-            <dt>{uniqueIssuers}</dt>
-            <dd>Đơn vị cấp chứng chỉ</dd>
+          <div class="surface-card grid gap-2 min-h-[132px] max-[680px]:min-h-0 p-5 max-[680px]:p-[18px] rounded-[22px]">
+            <dt class="text-primary font-playfair text-[2rem] max-[480px]:text-[1.8rem] font-bold leading-none">
+              {uniqueIssuers}
+            </dt>
+            <dd class="m-0 text-muted text-[0.84rem] font-bold leading-normal uppercase tracking-[0.08em]">
+              Đơn vị cấp chứng chỉ
+            </dd>
           </div>
         </dl>
       </div>
 
       {
         featuredCertificate && (
-          <aside class="certificate-feature" id="featured-certificate">
-            <p class="certificate-feature__label">Featured credential</p>
+          <aside
+            class="certificate-feature grid overflow-hidden border border-[var(--hero-portrait-border)] rounded-[calc(var(--radius)+6px)] shadow-theme transition-[background-color,border-color] duration-300"
+            id="featured-certificate"
+          >
+            <p class="m-0 pt-[18px] px-5 pb-0 text-primary text-[0.78rem] font-extrabold tracking-[0.18em] uppercase">
+              Featured credential
+            </p>
             <button
-              class="certificate-feature__preview"
+              class="group relative block w-full mt-4 p-0 overflow-hidden text-inherit bg-surface-strong border-0 cursor-zoom-in"
               type="button"
               data-certificate-open
               data-image={assetPath(featuredCertificate.image)}
@@ -141,6 +167,7 @@ const uniqueIssuers = issuerGroups.length;
               aria-label={`Xem ảnh lớn: ${featuredCertificate.title}`}
             >
               <img
+                class="w-full aspect-[1.45/1] max-[680px]:aspect-[1.412/1] max-[680px]:h-auto object-cover transition-[transform,filter] duration-[350ms] ease-out group-hover:scale-[1.025] group-hover:brightness-[0.84] group-focus-visible:scale-[1.025] group-focus-visible:brightness-[0.84]"
                 src={assetPath(featuredCertificate.image)}
                 alt={`Chứng chỉ ${featuredCertificate.title} do ${featuredCertificate.issuer} cấp`}
                 width="1200"
@@ -148,30 +175,32 @@ const uniqueIssuers = issuerGroups.length;
                 loading="eager"
               />
               <span
-                class="certificate-feature__badge font-inter"
+                class="absolute right-[18px] bottom-[18px] inline-flex items-center min-h-[42px] px-3.5 text-[var(--logo-mark-color)] text-[0.8rem] font-extrabold tracking-[0.08em] uppercase bg-[image:var(--logo-mark-bg)] rounded-full shadow-[var(--logo-mark-shadow)] font-inter"
                 aria-hidden="true"
               >
                 Xem ảnh
               </span>
             </button>
-            <div class="certificate-feature__body">
-              <div class="certificate-feature__meta">
+            <div class="grid gap-3.5 p-6 pt-[22px] max-[480px]:p-4">
+              <div class="flex justify-between gap-4 max-[680px]:gap-2 text-primary text-[0.78rem] font-extrabold tracking-[0.08em] uppercase">
                 <span>{featuredCertificate.issuer}</span>
                 <span>{featuredCertificate.issuedAt}</span>
               </div>
-              <h2 class="font-playfair">{featuredCertificate.title}</h2>
-              <p>
+              <h2 class="mb-0 text-[clamp(2.2rem,2.2vw,2.8rem)] leading-[1.05] font-playfair">
+                {featuredCertificate.title}
+              </h2>
+              <p class="mb-0 text-muted leading-[1.75]">
                 {featuredCertificate.summary ||
                   "Mốc học tập tiêu biểu gần nhất trong hành trình của tôi."}
               </p>
-              <ul class="tag-list font-inter" aria-label="Kỹ năng nổi bật">
+              <ul class="flex flex-wrap gap-2.5 mt-3.5 list-none font-inter" aria-label="Kỹ năng nổi bật">
                 {featuredCertificate.skills.map((skill) => (
-                  <li class="tag-list__item--core">{skill}</li>
+                  <li class="tag-pill tag-pill-core">{skill}</li>
                 ))}
               </ul>
               {featuredCertificate.credentialUrl && (
                 <a
-                  class="certificate-card__credential"
+                  class="inline-flex items-center gap-2 self-start text-primary text-[0.9rem] font-extrabold transition-[gap,color] duration-200 hover:text-primary-strong hover:gap-3 max-[480px]:mt-2"
                   href={featuredCertificate.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -186,15 +215,15 @@ const uniqueIssuers = issuerGroups.length;
     </section>
 
     <section
-      class="certificate-gallery container"
+      class="site-container grid gap-12 max-[680px]:gap-9 max-w-full min-w-0 box-border overflow-x-clip pt-6 pb-[120px] max-[680px]:pt-11 max-[680px]:pb-20"
       id="certificate-gallery"
       aria-label="Danh sách chứng chỉ"
     >
-      <div class="certificate-gallery__header">
-        <div class="certificate-gallery__title-group">
-          <p class="eyebrow">Selected records</p>
-          <h2>Danh sách chứng chỉ</h2>
-          <p class="section-intro">
+      <div class="flex flex-col items-start max-[680px]:items-stretch gap-6 max-[680px]:gap-5 w-full max-w-full min-w-0 box-border">
+        <div class="grid gap-3 max-w-[68ch]">
+          <p class="eyebrow mb-0">Selected records</p>
+          <h2 class="mb-0">Danh sách chứng chỉ</h2>
+          <p class="max-w-[58ch] mb-0 text-muted text-[1.06rem] max-[480px]:text-base leading-[1.9]">
             Chứng chỉ được phân nhóm trực quan theo từng đơn vị cấp, với slider
             tương tác mượt mà giúp bạn dễ dàng theo dõi hành trình học tập.
           </p>
@@ -202,24 +231,31 @@ const uniqueIssuers = issuerGroups.length;
 
         {
           issuerGroups.length > 1 && (
-            <nav class="issuer-nav" aria-label="Lọc theo đơn vị cấp">
-              <div class="issuer-nav__scroll">
+            <nav
+              class="relative inline-flex w-fit max-[680px]:w-full max-w-full min-w-0 box-border p-1 max-[480px]:p-1.5 rounded-full max-[480px]:rounded-card-sm bg-surface border border-border shadow-theme-soft backdrop-blur-md overflow-hidden"
+              aria-label="Lọc theo đơn vị cấp"
+            >
+              <div class="flex items-center gap-1.5 w-full max-w-full min-w-0 box-border overflow-x-auto rounded-[inherit] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-0.5">
                 <button
                   type="button"
-                  class="issuer-nav__pill is-active"
+                  class="issuer-nav__pill is-active inline-flex items-center gap-2 px-3.5 py-1.5 text-muted text-[0.84rem] font-semibold rounded-full border border-transparent bg-transparent cursor-pointer whitespace-nowrap transition-all duration-200 select-none shrink-0 hover:text-text hover:bg-primary-soft hover:border-border-strong"
                   data-issuer-pill="all"
                 >
                   <span>Tất cả đơn vị</span>
-                  <span class="issuer-nav__count">{certificates.length}</span>
+                  <span class="issuer-nav__count inline-flex items-center justify-center min-w-5 h-5 px-[5px] text-[0.72rem] font-bold rounded-full bg-white/[0.12] text-inherit">
+                    {certificates.length}
+                  </span>
                 </button>
                 {issuerGroups.map((group) => (
                   <button
                     type="button"
-                    class="issuer-nav__pill"
+                    class="issuer-nav__pill inline-flex items-center gap-2 px-3.5 py-1.5 text-muted text-[0.84rem] font-semibold rounded-full border border-transparent bg-transparent cursor-pointer whitespace-nowrap transition-all duration-200 select-none shrink-0 hover:text-text hover:bg-primary-soft hover:border-border-strong"
                     data-issuer-pill={group.id}
                   >
                     <span>{group.issuer}</span>
-                    <span class="issuer-nav__count">{group.count}</span>
+                    <span class="issuer-nav__count inline-flex items-center justify-center min-w-5 h-5 px-[5px] text-[0.72rem] font-bold rounded-full bg-white/[0.12] text-inherit">
+                      {group.count}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -232,15 +268,15 @@ const uniqueIssuers = issuerGroups.length;
         issuerGroups.length > 0 ? (
           issuerGroups.map((group) => (
             <section
-              class="issuer-section"
+              class="issuer-section grid gap-5 w-full max-w-full min-w-0 box-border scroll-mt-[100px] transition-opacity duration-[250ms]"
               id={group.id}
               data-single-item={group.items.length <= 1 ? "true" : "false"}
               aria-labelledby={`${group.id}-title`}
             >
-              <div class="issuer-section__header">
-                <div class="issuer-section__info">
-                  <div class="issuer-section__badge-row">
-                    <span class="issuer-section__tag">
+              <div class="flex items-end max-[680px]:flex-col max-[680px]:items-stretch justify-between gap-5 max-[680px]:gap-3 w-full max-w-full min-w-0 box-border pb-2 border-b border-border">
+                <div class="grid gap-1.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-3.5">
+                    <span class="inline-flex items-center gap-1.5 text-[0.76rem] font-extrabold uppercase tracking-[0.08em] text-primary">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -258,38 +294,41 @@ const uniqueIssuers = issuerGroups.length;
                           <path d="m9 12 2 2 4-4" />
                         </>
                       </svg>
-                      <span style="line-height: 24px;">Đơn vị cấp</span>
+                      <span class="leading-6">Đơn vị cấp</span>
                     </span>
-                    <span class="issuer-section__count-badge">
+                    <span class="inline-flex items-center px-2.5 py-0.5 text-[0.74rem] font-bold rounded-full bg-[var(--tag-bg)] border border-[var(--tag-border)] text-[var(--tag-color)]">
                       {group.count} chứng chỉ
                     </span>
-                    <span class="issuer-section__year-badge">
+                    <span class="inline-flex items-center px-2.5 py-0.5 text-[0.74rem] font-bold rounded-full bg-[var(--tag-bg)] border border-[var(--tag-border)] text-[var(--tag-color)]">
                       Cập nhật {group.latestYear}
                     </span>
                   </div>
                   <h3
                     id={`${group.id}-title`}
-                    class="issuer-section__title font-playfair"
+                    class="m-0 text-[clamp(1.6rem,2.2vw,2.2rem)] font-bold leading-[1.15] text-text break-words font-playfair"
                   >
                     {group.issuer}
                   </h3>
                 </div>
 
                 <div
-                  class="carousel-controls"
+                  class="carousel-controls flex items-center max-[680px]:justify-between max-[680px]:w-full gap-4 shrink-0 min-w-0"
                   aria-label={`Điều khiển chứng chỉ ${group.issuer}`}
                 >
-                  <div class="carousel-counter font-manrope" aria-live="polite">
+                  <div
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[0.88rem] font-extrabold text-text bg-surface border border-border rounded-full shadow-theme-soft select-none font-manrope"
+                    aria-live="polite"
+                  >
                     <span data-carousel-current>01</span>
-                    <span class="carousel-counter__divider">/</span>
+                    <span class="text-muted opacity-60">/</span>
                     <span data-carousel-total>
                       {String(group.items.length).padStart(2, "0")}
                     </span>
                   </div>
-                  <div class="carousel-controls__buttons">
+                  <div class="inline-flex items-center gap-2 shrink-0">
                     <button
                       type="button"
-                      class="carousel-nav-btn carousel-nav-btn--prev"
+                      class="inline-flex items-center justify-center w-[42px] h-[42px] rounded-full border border-border bg-surface text-text cursor-pointer shadow-theme-soft transition-all duration-200 select-none shrink-0 enabled:hover:bg-primary-soft enabled:hover:border-border-strong enabled:hover:text-primary enabled:hover:-translate-y-0.5 enabled:active:translate-y-0 disabled:opacity-30 disabled:cursor-not-allowed disabled:pointer-events-none"
                       data-carousel-prev
                       aria-label={`Chứng chỉ trước (${group.issuer})`}
                       disabled
@@ -311,7 +350,7 @@ const uniqueIssuers = issuerGroups.length;
                     </button>
                     <button
                       type="button"
-                      class="carousel-nav-btn carousel-nav-btn--next"
+                      class="inline-flex items-center justify-center w-[42px] h-[42px] rounded-full border border-border bg-surface text-text cursor-pointer shadow-theme-soft transition-all duration-200 select-none shrink-0 enabled:hover:bg-primary-soft enabled:hover:border-border-strong enabled:hover:text-primary enabled:hover:-translate-y-0.5 enabled:active:translate-y-0 disabled:opacity-30 disabled:cursor-not-allowed disabled:pointer-events-none"
                       data-carousel-next
                       aria-label={`Chứng chỉ tiếp theo (${group.issuer})`}
                       disabled={group.items.length <= 1}
@@ -335,9 +374,9 @@ const uniqueIssuers = issuerGroups.length;
                 </div>
               </div>
 
-              <div class="carousel-container" data-carousel>
+              <div class="relative grid gap-4 w-full max-w-full min-w-0 box-border overflow-visible" data-carousel>
                 <div
-                  class="carousel-track"
+                  class="carousel-track flex gap-5 w-full max-w-full min-w-0 box-border overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden cursor-grab pt-3 pb-[18px] m-0 outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 focus-visible:rounded-card"
                   data-carousel-track
                   tabindex="0"
                   role="region"
@@ -346,14 +385,14 @@ const uniqueIssuers = issuerGroups.length;
                 >
                   {group.items.map((certificate, index) => (
                     <article
-                      class="certificate-card--slide"
+                      class="certificate-card--slide group flex-[0_0_min(1000px,85%)] max-[680px]:flex-[0_0_100%] max-[680px]:min-w-full max-[680px]:w-full min-w-0 max-w-full box-border snap-start snap-normal grid grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] max-[680px]:grid-cols-1 items-stretch overflow-hidden surface-card rounded-card transition-[transform,border-color,box-shadow] duration-[220ms] ease-out select-none hover:-translate-y-1.5 hover:border-border-strong hover:shadow-theme"
                       data-carousel-slide
                       role="group"
                       aria-roledescription="slide"
                       aria-label={`${index + 1} / ${group.items.length}: ${certificate.title}`}
                     >
                       <button
-                        class="certificate-card__preview"
+                        class="group/preview relative flex max-[680px]:block items-center justify-center w-full h-full max-[680px]:h-auto min-h-[320px] max-[680px]:min-h-0 p-0 overflow-hidden text-inherit bg-surface-strong border-0 border-r border-border max-[680px]:border-r-0 max-[680px]:border-b cursor-zoom-in"
                         type="button"
                         data-certificate-open
                         data-image={assetPath(certificate.image)}
@@ -361,6 +400,7 @@ const uniqueIssuers = issuerGroups.length;
                         aria-label={`Xem ảnh lớn: ${certificate.title}`}
                       >
                         <img
+                          class="w-full h-full max-[680px]:h-auto aspect-[1.412/1] object-cover object-center transition-[transform,filter] duration-[380ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:brightness-[0.85] group-hover:scale-[1.035] group-focus-visible/preview:brightness-[0.85] group-focus-visible/preview:scale-[1.035]"
                           src={assetPath(certificate.image)}
                           alt={`Chứng chỉ ${certificate.title} cấp bởi ${certificate.issuer}`}
                           width="800"
@@ -369,38 +409,38 @@ const uniqueIssuers = issuerGroups.length;
                           draggable="false"
                         />
                         <span
-                          class="certificate-card__badge font-inter"
+                          class="absolute right-[18px] bottom-[18px] inline-flex items-center min-h-[42px] px-3.5 text-[var(--logo-mark-color)] text-[0.8rem] font-extrabold tracking-[0.08em] uppercase bg-[image:var(--logo-mark-bg)] rounded-full shadow-[var(--logo-mark-shadow)] transition-transform duration-200 group-hover:scale-105 group-focus-visible/preview:scale-105 font-inter"
                           aria-hidden="true"
                         >
                           Xem ảnh
                         </span>
                       </button>
 
-                      <div class="certificate-card__body">
-                        <div class="certificate-card__meta font-manrope">
-                          <span class="certificate-card__issuer-pill">
+                      <div class="flex flex-col flex-1 gap-3.5 p-6 max-[480px]:p-4">
+                        <div class="flex items-center justify-between gap-3 max-[680px]:gap-2 font-manrope">
+                          <span class="text-primary text-[0.8rem] font-extrabold tracking-[0.06em] uppercase">
                             {certificate.issuer}
                           </span>
-                          <span class="certificate-card__year-pill">
+                          <span class="text-muted text-[0.82rem] font-bold">
                             Năm {certificate.issuedAt}
                           </span>
                         </div>
-                        <h4 class="certificate-card__title font-playfair">
+                        <h4 class="m-0 text-[1.55rem] max-[480px]:text-[1.35rem] leading-[1.25] text-text font-playfair">
                           {certificate.title}
                         </h4>
-                        <p class="certificate-card__summary">
+                        <p class="m-0 text-muted text-[0.94rem] leading-[1.7] flex-1">
                           {certificate.summary ||
                             "Một chứng chỉ ghi nhận nỗ lực học tập và kết quả thực hành ở mảng này."}
                         </p>
-                        <div class="certificate-card__footer">
-                          <ul class="tag-list font-inter" aria-label="Kỹ năng">
+                        <div class="grid gap-3.5 mt-auto pt-2">
+                          <ul class="flex flex-wrap gap-2.5 mt-3.5 list-none font-inter" aria-label="Kỹ năng">
                             {certificate.skills.map((skill) => (
-                              <li>{skill}</li>
+                              <li class="tag-pill">{skill}</li>
                             ))}
                           </ul>
                           {certificate.credentialUrl && (
                             <a
-                              class="certificate-card__credential"
+                              class="inline-flex items-center gap-2 self-start text-primary text-[0.9rem] font-extrabold transition-[gap,color] duration-200 hover:text-primary-strong hover:gap-3 max-[480px]:mt-2"
                               href={certificate.credentialUrl}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -417,7 +457,7 @@ const uniqueIssuers = issuerGroups.length;
 
                 {group.items.length > 1 && (
                   <div
-                    class="carousel-pagination"
+                    class="carousel-pagination flex items-center justify-center gap-2 py-1"
                     data-carousel-pagination
                     aria-label={`Trang chứng chỉ ${group.issuer}`}
                   >
@@ -425,7 +465,7 @@ const uniqueIssuers = issuerGroups.length;
                       <button
                         type="button"
                         class:list={[
-                          "carousel-pagination__dot",
+                          "carousel-pagination__dot w-2.5 h-2.5 p-0 rounded-full border-0 bg-border-strong cursor-pointer transition-[width,background-color,box-shadow] duration-[240ms] ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-primary hover:opacity-80 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2",
                           i === 0 && "is-active",
                         ]}
                         data-slide-index={i}
@@ -439,20 +479,23 @@ const uniqueIssuers = issuerGroups.length;
             </section>
           ))
         ) : (
-          <div class="certificate-empty">
-            <p class="eyebrow">No certificates yet</p>
-            <h2>Hiện chưa có chứng chỉ nào để hiển thị.</h2>
+          <div class="grid gap-3.5 p-7 border border-border rounded-card bg-surface">
+            <p class="eyebrow mb-0">No certificates yet</p>
+            <h2 class="mb-0 text-[clamp(1.9rem,4vw,3rem)]">Hiện chưa có chứng chỉ nào để hiển thị.</h2>
           </div>
         )
       }
     </section>
   </main>
 
-  <dialog class="certificate-lightbox" data-certificate-dialog>
-    <div class="certificate-lightbox__bar">
-      <p data-certificate-title></p>
+  <dialog
+    class="certificate-lightbox w-[min(94vw,1200px)] max-[680px]:w-[min(96vw,100%)] max-w-none max-h-[92vh] max-[680px]:max-h-[94vh] p-0 overflow-hidden text-text bg-background-soft border border-border-strong rounded-[18px] max-[680px]:rounded-[14px] shadow-[0_30px_100px_rgba(0,0,0,0.5)]"
+    data-certificate-dialog
+  >
+    <div class="flex items-center justify-between gap-5 max-[680px]:gap-3.5 max-[480px]:gap-3 min-h-[60px] max-[680px]:min-h-[54px] py-2.5 pr-3.5 pl-[22px] max-[680px]:py-2.5 max-[680px]:pr-3 max-[680px]:pl-4 border-b border-border">
+      <p class="m-0 font-bold overflow-hidden text-ellipsis whitespace-nowrap max-[680px]:text-base max-[680px]:max-w-full" data-certificate-title></p>
       <button
-        class="certificate-lightbox__close"
+        class="grid place-items-center min-w-10 min-h-10 border border-border-strong max-[680px]:border-0 rounded-full bg-primary-soft max-[680px]:bg-transparent text-text cursor-pointer p-0 transition-[background,border-color,transform] duration-[180ms] hover:text-text hover:bg-border-strong hover:border-border-strong hover:scale-105"
         type="button"
         data-certificate-close
         aria-label="Đóng ảnh chứng chỉ"
@@ -474,15 +517,24 @@ const uniqueIssuers = issuerGroups.length;
         </svg>
       </button>
     </div>
-    <img data-certificate-image src="" alt="" />
+    <img
+      class="w-full max-h-[calc(92vh-61px)] max-[680px]:max-h-[calc(94vh-55px)] object-contain bg-surface-strong"
+      data-certificate-image
+      src=""
+      alt=""
+    />
   </dialog>
 
-  <footer class="site-footer font-manrope">
-    <div class="container site-footer__content">
-      <p>© {currentYear} {profile.name}. All rights reserved.</p>
-      <a href="#certificate-top" class="navigation__back">
+  <footer class="site-footer py-7 border-t border-border bg-[var(--footer-bg)] font-manrope transition-[background-color,border-color] duration-300">
+    <div class="site-container flex max-[680px]:flex-col max-[680px]:items-start items-center justify-between gap-5 text-muted text-[0.94rem]">
+      <p class="m-0">© {currentYear} {profile.name}. All rights reserved.</p>
+      <a
+        href="#certificate-top"
+        class="inline-flex items-center gap-2 text-muted text-[0.94rem] font-bold transition-colors duration-150 hover:text-text"
+      >
         <span>Lên đầu trang</span>
         <svg
+          class="w-5 h-5"
           xmlns="https://www.w3.org/2000/svg"
           width="24"
           height="24"
@@ -492,7 +544,6 @@ const uniqueIssuers = issuerGroups.length;
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="lucide lucide-arrow-big-up-dash-icon lucide-arrow-big-up-dash"
         >
           <path
             d="M14 16a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1h3.293a.707.707 0 0 0 .5-1.207l-6.939-6.939a1.207 1.207 0 0 0-1.708 0l-6.94 6.94a.707.707 0 0 0 .5 1.206H8a1 1 0 0 1 1 1v2a1 1 0 0 0 1 1z"

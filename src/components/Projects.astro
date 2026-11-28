@@ -13,49 +13,49 @@ const toIssuerAnchor = (issuer: string) => {
 };
 ---
 
-<section id="projects" class="section">
-  <div class="container">
-    <p class="eyebrow">Dự án</p>
-    <h2 class="section-title__heading">Một số sản phẩm nổi bật</h2>
+<section id="projects" class="py-[108px] max-[680px]:py-16 max-[480px]:py-[54px]">
+  <div class="site-container">
+    <p class="eyebrow mb-0">Dự án</p>
+    <h2 class="mt-4 mb-[34px]">Một số sản phẩm nổi bật</h2>
 
-    <div class="card-grid">
+    <div class="grid grid-cols-2 max-[1024px]:grid-cols-1 gap-6">
       {
         projects.map((project) => (
-          <article class="card project-card">
+          <article class="surface-card surface-card-hover flex flex-col justify-between gap-[22px] min-h-full p-7 max-[680px]:p-[22px] rounded-card">
             <div>
-              <h3>{project.name}</h3>
-              <p class="timeline__company">{project.role}</p>
+              <h3 class="mb-3 leading-[1.35]">{project.name}</h3>
+              <p class="mb-4 text-accent font-bold">{project.role}</p>
               {project.description.map((line) => (
-                <p>{line}</p>
+                <p class="text-muted mb-4 last:mb-0">{line}</p>
               ))}
             </div>
 
-            <div class="project-card__meta">
-              <ul class="tag-list" aria-label={`Công nghệ của ${project.name}`}>
+            <div class="flex flex-col gap-4">
+              <ul class="flex flex-wrap gap-2.5 mt-3.5 list-none" aria-label={`Công nghệ của ${project.name}`}>
                 {project.technologies.map((technology) => (
-                  <li>{technology}</li>
+                  <li class="tag-pill">{technology}</li>
                 ))}
               </ul>
 
               {project.relatedCertificates &&
                 project.relatedCertificates.length > 0 && (
-                  <div class="project-card__certs">
-                    <p class="project-card__certs-label">Chứng chỉ liên quan</p>
+                  <div class="pt-3.5 border-t border-dashed border-border">
+                    <p class="mb-2.5 text-[0.78rem] font-extrabold tracking-[0.08em] uppercase text-primary">
+                      Chứng chỉ liên quan
+                    </p>
                     <ul
-                      class="project-card__cert-list"
+                      class="flex flex-wrap gap-2 list-none"
                       aria-label={`Chứng chỉ liên quan của ${project.name}`}
                     >
                       {project.relatedCertificates.map((cert) => (
                         <li>
                           <a
-                            class="project-card__cert-pill"
+                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--tag-border)] bg-surface text-text text-[0.82rem] font-bold no-underline transition-[border-color,background-color,color,transform] duration-[180ms] hover:border-primary hover:text-primary hover:-translate-y-px"
                             href={toIssuerAnchor(cert.issuer)}
                             title={`${cert.title} (${cert.issuer})`}
                           >
-                            <span class="project-card__cert-title">
-                              {cert.title}
-                            </span>
-                            <span class="project-card__cert-issuer">
+                            <span>{cert.title}</span>
+                            <span class="text-[0.74rem] font-semibold text-muted">
                               {cert.issuer}
                             </span>
                           </a>
@@ -66,9 +66,10 @@ const toIssuerAnchor = (issuer: string) => {
                 )}
 
               {(project.repository || project.demo) && (
-                <div class="project-card__links">
+                <div class="flex flex-wrap gap-4 mt-1">
                   {project.repository && (
                     <a
+                      class="text-primary font-extrabold hover:text-text hover:underline hover:underline-offset-4"
                       href={project.repository}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -79,6 +80,7 @@ const toIssuerAnchor = (issuer: string) => {
 
                   {project.demo && (
                     <a
+                      class="text-primary font-extrabold hover:text-text hover:underline hover:underline-offset-4"
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"

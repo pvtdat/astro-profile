@@ -3,20 +3,30 @@ const base = import.meta.env.BASE_URL;
 const mascotIcon = `${base}icons8-goat-outline-96.png`;
 ---
 
-<div id="mascot-widget" class="mascot-widget" aria-live="polite">
+<div
+  id="mascot-widget"
+  class="fixed bottom-6 left-6 max-[680px]:bottom-5 max-[680px]:left-5 z-[85] flex flex-col items-start pointer-events-none select-none [perspective:1000px]"
+  aria-live="polite"
+>
   <!-- Speech Bubble -->
-  <div id="mascot-bubble" class="mascot-bubble" role="tooltip">
-    <span class="mascot-bubble__text">Xin chào! 🐐✨</span>
+  <div
+    id="mascot-bubble"
+    class="mascot-bubble absolute bottom-[84px] -left-1 max-[680px]:bottom-[72px] max-[680px]:-left-0.5 w-max max-w-[min(280px,calc(100vw-48px))] max-[680px]:max-w-[min(240px,calc(100vw-40px))] px-3.5 py-2.5 max-[680px]:px-3 max-[680px]:py-2 bg-surface border border-border-strong rounded-[14px] shadow-[var(--shadow),inset_0_0_10px_var(--primary-soft)] backdrop-blur-[14px] whitespace-normal break-words opacity-0 invisible translate-y-2 scale-95 transition-[opacity,transform,visibility,background-color,border-color] duration-[250ms] ease-out pointer-events-auto z-10"
+    role="tooltip"
+  >
+    <span class="mascot-bubble__text block text-text text-[0.85rem] font-bold leading-[1.4] text-left">
+      Xin chào! 🐐✨
+    </span>
   </div>
 
-  <div class="mascot-body">
+  <div class="relative flex flex-col items-center justify-end w-[72px] h-[72px] max-[680px]:w-[58px] max-[680px]:h-[58px] [transform-style:preserve-3d]">
     <!-- Dynamic Shadow -->
-    <div class="mascot-shadow"></div>
+    <div class="mascot-shadow absolute -bottom-1 z-[1] w-[52px] h-[9px] bg-black/50 light:bg-slate-900/[0.18] rounded-full blur-[4px] motion-reduce:animate-none"></div>
 
     <!-- Mascot Button -->
     <button
       id="mascot-btn"
-      class="mascot-button"
+      class="mascot-button pointer-events-auto relative z-50 grid place-items-center w-16 h-16 max-[680px]:w-[52px] max-[680px]:h-[52px] p-0 rounded-full backdrop-blur-md cursor-pointer transition-[border-color,box-shadow,background] duration-200 ease-out motion-reduce:animate-none"
       type="button"
       aria-label="Linh vật tương tác"
     >
@@ -25,277 +35,12 @@ const mascotIcon = `${base}icons8-goat-outline-96.png`;
         alt="Linh vật Dê"
         width="64"
         height="64"
-        class="mascot-img"
+        class="mascot-img w-11 h-11 max-[680px]:w-9 max-[680px]:h-9 object-contain transition-[transform,filter] duration-200 ease-out"
         loading="lazy"
       />
     </button>
   </div>
 </div>
-
-<style>
-  .mascot-widget {
-    position: fixed;
-    bottom: 24px;
-    left: 24px;
-    z-index: 85;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    pointer-events: none;
-    user-select: none;
-    perspective: 1000px;
-  }
-
-  .mascot-bubble {
-    position: absolute;
-    bottom: 84px;
-    left: -4px;
-    width: max-content;
-    max-width: min(280px, calc(100vw - 48px));
-    padding: 10px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 14px;
-    box-shadow:
-      var(--shadow),
-      inset 0 0 10px var(--primary-soft);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    white-space: normal;
-    word-break: break-word;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px) scale(0.95);
-    transition:
-      opacity 250ms ease,
-      transform 250ms ease,
-      visibility 250ms ease,
-      background-color 200ms ease,
-      border-color 200ms ease;
-    pointer-events: auto;
-    z-index: 10;
-  }
-
-  .mascot-bubble.is-active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) scale(1);
-  }
-
-  .mascot-bubble::after {
-    content: "";
-    position: absolute;
-    bottom: -6px;
-    left: 32px;
-    transform: rotate(45deg);
-    width: 10px;
-    height: 10px;
-    background: var(--surface);
-    border-right: 1px solid var(--border-strong);
-    border-bottom: 1px solid var(--border-strong);
-  }
-
-  .mascot-bubble__text {
-    display: block;
-    color: var(--text);
-    font-size: 0.85rem;
-    font-weight: 700;
-    line-height: 1.4;
-    text-align: left;
-  }
-
-  .mascot-body {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    width: 72px;
-    height: 72px;
-    transform-style: preserve-3d;
-  }
-
-  .mascot-button {
-    pointer-events: auto;
-    position: relative;
-    z-index: 50;
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    padding: 0;
-    background: radial-gradient(
-      circle at 35% 25%,
-      rgba(180, 255, 245, 0.45) 0%,
-      rgba(108, 235, 213, 0.22) 45%,
-      rgba(8, 18, 30, 0.95) 90%
-    );
-    border: 1px solid rgb(108 235 213 / 45%);
-    border-radius: 50%;
-    box-shadow:
-      0 16px 36px rgb(0 0 0 / 55%),
-      inset 0 2px 4px rgb(255 255 255 / 45%),
-      inset 0 -4px 10px rgb(108 235 213 / 25%),
-      0 0 24px rgb(108 235 213 / 20%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    cursor: pointer;
-    transform-style: preserve-3d;
-    animation: mascot3DFloat 5.6s ease-in-out infinite;
-    transition:
-      border-color 240ms ease,
-      box-shadow 240ms ease,
-      background 240ms ease;
-  }
-
-  :global(:root[data-theme="light"]) .mascot-button {
-    background: radial-gradient(
-      circle at 35% 25%,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(13, 148, 136, 0.18) 50%,
-      rgba(240, 253, 250, 0.9) 90%
-    );
-    border: 1px solid rgba(13, 148, 136, 0.35);
-    box-shadow:
-      0 12px 30px rgba(15, 23, 42, 0.12),
-      inset 0 2px 4px rgba(255, 255, 255, 0.8),
-      inset 0 -4px 10px rgba(13, 148, 136, 0.15),
-      0 0 20px rgba(13, 148, 136, 0.15);
-  }
-
-  .mascot-img {
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-    filter: drop-shadow(0 6px 12px rgb(108 235 213 / 40%))
-      drop-shadow(0 2px 4px rgb(0 0 0 / 50%));
-    transform: translateZ(12px);
-    transition: transform 240ms ease, filter 240ms ease;
-  }
-
-  :global(:root[data-theme="light"]) .mascot-img {
-    filter: drop-shadow(0 4px 8px rgba(13, 148, 136, 0.35))
-      drop-shadow(0 2px 4px rgba(15, 23, 42, 0.15));
-  }
-
-  .mascot-shadow {
-    position: absolute;
-    bottom: -4px;
-    z-index: 1;
-    width: 52px;
-    height: 9px;
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 50%;
-    filter: blur(4px);
-    animation: shadow3DFloat 5.6s ease-in-out infinite;
-  }
-
-  :global(:root[data-theme="light"]) .mascot-shadow {
-    background: rgba(15, 23, 42, 0.18);
-  }
-
-  .mascot-button:hover {
-    border-color: var(--primary);
-    box-shadow:
-      0 20px 42px var(--primary-soft),
-      inset 0 2px 6px rgb(255 255 255 / 65%),
-      inset 0 -4px 12px var(--primary-soft),
-      0 0 30px var(--primary-soft);
-    animation-play-state: paused;
-  }
-
-  .mascot-button:hover .mascot-img {
-    transform: translateZ(20px) scale(1.1);
-  }
-
-  /* Seamless 3D Oscillating Floating keyframes */
-  @keyframes mascot3DFloat {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) rotateZ(0deg);
-    }
-    20% {
-      transform: translate3d(14px, -18px, 15px) rotateY(14deg) rotateX(-8deg)
-        rotateZ(4deg);
-    }
-    40% {
-      transform: translate3d(26px, -4px, 5px) rotateY(20deg) rotateX(5deg)
-        rotateZ(-3deg);
-    }
-    60% {
-      transform: translate3d(15px, -16px, -12px) rotateY(-10deg) rotateX(-6deg)
-        rotateZ(-6deg);
-    }
-    80% {
-      transform: translate3d(-5px, -8px, -6px) rotateY(-16deg) rotateX(3deg)
-        rotateZ(4deg);
-    }
-  }
-
-  @keyframes shadow3DFloat {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
-      opacity: 0.6;
-    }
-    20% {
-      transform: translate3d(14px, 0, 0) scale(0.55);
-      opacity: 0.2;
-    }
-    40% {
-      transform: translate3d(26px, 0, 0) scale(1.12);
-      opacity: 0.78;
-    }
-    60% {
-      transform: translate3d(15px, 0, 0) scale(0.58);
-      opacity: 0.28;
-    }
-    80% {
-      transform: translate3d(-5px, 0, 0) scale(0.92);
-      opacity: 0.55;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .mascot-widget {
-      bottom: 20px;
-      left: 20px;
-    }
-
-    .mascot-bubble {
-      bottom: 72px;
-      left: -2px;
-      max-width: min(240px, calc(100vw - 40px));
-      padding: 8px 12px;
-    }
-
-    .mascot-bubble::after {
-      left: 24px;
-    }
-
-    .mascot-body {
-      width: 58px;
-      height: 58px;
-    }
-
-    .mascot-button {
-      width: 52px;
-      height: 52px;
-    }
-
-    .mascot-img {
-      width: 36px;
-      height: 36px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .mascot-button,
-    .mascot-shadow {
-      animation: none !important;
-    }
-  }
-</style>
 
 <script>
   const mascotWidget = document.getElementById("mascot-widget");

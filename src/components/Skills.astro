@@ -2,22 +2,23 @@
 import { skillGroups } from "../data/skills";
 ---
 
-<section id="skills" class="section">
-  <div class="container">
-    <p class="eyebrow">Kỹ năng</p>
-    <h2 class="section-title__heading">Công nghệ thường sử dụng</h2>
+<section id="skills" class="py-[108px] max-[680px]:py-16 max-[480px]:py-[54px]">
+  <div class="site-container">
+    <p class="eyebrow mb-0">Kỹ năng</p>
+    <h2 class="mt-4 mb-[34px]">Công nghệ thường sử dụng</h2>
 
-    <div class="card-grid card-grid--three">
+    <div class="grid grid-cols-3 max-[1024px]:grid-cols-1 gap-6">
       {
         skillGroups.map((group) => (
-          <article class="card">
-            <h3>{group.title}</h3>
-            <ul class="tag-list" aria-label={`Kỹ năng ${group.title}`}>
+          <article class="surface-card surface-card-hover flex flex-col min-h-full p-7 max-[680px]:p-[22px] rounded-card">
+            <h3 class="mb-3">{group.title}</h3>
+            <ul class="flex flex-wrap gap-2.5 mt-3.5 list-none" aria-label={`Kỹ năng ${group.title}`}>
               {group.items.map((item) => (
                 <li
-                  class:list={{
-                    "tag-list__item--core": group.coreSkills?.includes(item),
-                  }}
+                  class:list={[
+                    "tag-pill",
+                    { "tag-pill-core": group.coreSkills?.includes(item) },
+                  ]}
                 >
                   {item}
                 </li>

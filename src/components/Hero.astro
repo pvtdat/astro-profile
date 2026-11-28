@@ -18,24 +18,31 @@ const heroStats = [
 ];
 ---
 
-<section id="home" class="hero container section">
-  <div class="hero__copy">
-    <p class="eyebrow">{profile.greeting}</p>
+<section
+  id="home"
+  class="site-container py-[108px] max-[680px]:py-16 max-[480px]:py-[54px] grid grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] max-[1024px]:grid-cols-1 gap-[46px] max-[1024px]:gap-[30px] items-center min-h-[calc(100dvh-76px)] max-[1024px]:min-h-0 max-[1024px]:pt-10"
+>
+  <div class="grid gap-[22px]">
+    <p class="eyebrow mb-0">{profile.greeting}</p>
 
-    <div class="hero__headline">
-      <h1>{profile.name}</h1>
-      <p class="hero__position">{profile.position}</p>
+    <div class="grid gap-2.5">
+      <h1 class="mb-0">{profile.name}</h1>
+      <p class="max-w-[26ch] mb-0 text-accent text-[clamp(1.2rem,2vw,1.7rem)] font-extrabold tracking-[-0.03em]">
+        {profile.position}
+      </p>
     </div>
 
-    <p class="hero__summary">{profile.summary}</p>
+    <p class="max-w-[62ch] mb-0 text-muted text-[1.08rem] max-[480px]:text-base leading-[1.85]">
+      {profile.summary}
+    </p>
 
-    <div class="hero__actions">
-      <a class="button button--primary" href="#projects">Xem dự án</a>
+    <div class="flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="#projects">Xem dự án</a>
 
       {
         cvPath && (
           <a
-            class="button button--secondary"
+            class="btn btn-secondary"
             href={cvPath}
             target="_blank"
             rel="noopener noreferrer"
@@ -44,20 +51,24 @@ const heroStats = [
           </a>
         )
       }
-      <a class="button button--secondary" href={`${base}certificates/`}>
+      <a class="btn btn-secondary" href={`${base}certificates/`}>
         Chứng chỉ
       </a>
     </div>
 
-    <ul class="hero__highlights" aria-label="Điểm mạnh nổi bật">
-      {heroHighlights.map((item) => <li>{item}</li>)}
+    <ul class="flex flex-wrap gap-2.5 list-none" aria-label="Điểm mạnh nổi bật">
+      {heroHighlights.map((item) => (
+        <li class="inline-flex items-center min-h-[38px] px-3.5 text-muted-strong text-[0.86rem] font-bold bg-surface border border-border rounded-full transition-[background-color,border-color] duration-200">
+          {item}
+        </li>
+      ))}
     </ul>
   </div>
 
-  <div class="hero__panel">
-    <div class="hero__portrait">
+  <div class="grid gap-[18px] max-[1024px]:max-w-[620px]">
+    <div class="hero-portrait">
       <img
-        class="hero__avatar"
+        class="w-full aspect-square object-cover rounded-[24px] shadow-[0_24px_60px_rgb(0_0_0_/_26%)]"
         src={avatarPath}
         alt={`Ảnh đại diện của ${profile.name}`}
         width="520"
@@ -65,21 +76,25 @@ const heroStats = [
         loading="eager"
       />
 
-      <div class="hero__floating-card">
-        <span class="eyebrow">Current focus</span>
-        <strong>Product engineering with systems thinking</strong>
-        <p>
+      <div class="hero__floating-card absolute inset-x-9 bottom-9 max-[680px]:inset-x-[18px] max-[680px]:bottom-[18px] grid gap-2 max-w-[340px] max-[680px]:max-w-none px-5 py-[18px] max-[680px]:p-4 bg-[var(--hero-floating-bg)] border border-[var(--hero-floating-border)] rounded-[20px] shadow-theme backdrop-blur-[14px] transition-[background-color,border-color] duration-300">
+        <span class="eyebrow mb-0 text-[0.72rem]">Current focus</span>
+        <strong class="text-base leading-[1.4]">Product engineering with systems thinking</strong>
+        <p class="mb-0 text-muted text-[0.92rem] leading-[1.6]">
           Mình thích biến nhu cầu vận hành phức tạp thành giao diện gọn, rõ và
           dễ mở rộng.
         </p>
       </div>
     </div>
 
-    <dl class="hero__stats">
+    <dl class="grid grid-cols-2 max-[680px]:grid-cols-1 gap-3">
       {heroStats.map((stat) => (
-        <div class="hero__stat">
-          <dt>{stat.value}</dt>
-          <dd>{stat.label}</dd>
+        <div class="grid gap-1 min-h-[108px] max-[680px]:min-h-0 p-[18px] border border-border rounded-[22px] bg-[var(--hero-stat-bg)] shadow-theme-soft transition-[background-color,border-color] duration-300">
+          <dt class="text-primary font-playfair text-[2.1rem] font-bold leading-[1.2]">
+            {stat.value}
+          </dt>
+          <dd class="m-0 text-muted text-[0.84rem] font-bold leading-[1.45] uppercase tracking-[0.08em]">
+            {stat.label}
+          </dd>
         </div>
       ))}
     </dl>

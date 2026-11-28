@@ -21,22 +21,23 @@ const focusCards = [
 ];
 ---
 
-<section id="about" class="section section--muted">
-  <div class="container split-section about">
-    <div class="section-copy">
-      <p class="eyebrow">Về tôi</p>
-      <h2>Thiết kế và xây dựng sản phẩm tối ưu, hiệu quả, bền vững và mang lại giá trị lâu dài.</h2>
-      <p class="section-intro">
+<section id="about" class="section-muted py-[108px] max-[680px]:py-16 max-[480px]:py-[54px]">
+  <div class="site-container grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] max-[1024px]:grid-cols-1 gap-[4.5rem] items-start">
+    <div class="grid gap-3 py-[108px] max-[680px]:pt-12 max-[680px]:pb-6 max-[480px]:pt-[38px] max-[480px]:pb-5">
+      <p class="eyebrow mb-0">Về tôi</p>
+      <h2 class="mb-[18px] leading-[1.2]">Thiết kế và xây dựng sản phẩm tối ưu, hiệu quả, bền vững và mang lại giá trị lâu dài.</h2>
+      <p class="max-w-[58ch] mb-0 text-muted text-[1.06rem] max-[480px]:text-base leading-[1.9]">
         Tập trung vào trải nghiệm rõ ràng, cấu trúc bền và các luồng nghiệp vụ
         đủ chắc để đội ngũ vận hành yên tâm.
       </p>
     </div>
 
-    <div class="about__stack">
-      <div class="prose">
-        <p>{profile.about[0]}</p>
-        <p class="location">
+    <div class="grid gap-[18px]">
+      <div class="grid gap-4 p-7 max-[680px]:p-[22px] rounded-card bg-[var(--about-prose-bg)] border border-border shadow-theme-soft text-muted text-[1.02rem] max-[480px]:text-base transition-[background-color,border-color] duration-300">
+        <p class="mb-0">{profile.about[0]}</p>
+        <p class="inline-flex items-center gap-2.5 mb-0 text-muted-strong text-[0.94rem] font-bold">
           <svg
+            class="w-[22px] h-[22px] text-primary flex-none"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -57,11 +58,11 @@ const focusCards = [
         </p>
       </div>
 
-      <div class="about__cards">
+      <div class="grid grid-cols-2 max-[1024px]:grid-cols-1 gap-3.5">
         {focusCards.map((card) => (
-          <article class="mini-card">
-            <p class="mini-card__label">{card.title}</p>
-            <p>{card.text}</p>
+          <article class="surface-card grid gap-2.5 p-[22px] rounded-[22px]">
+            <p class="mb-0 text-primary text-[0.78rem] font-extrabold tracking-[0.18em] uppercase">{card.title}</p>
+            <p class="mb-0 text-muted">{card.text}</p>
           </article>
         ))}
       </div>

@@ -5,10 +5,10 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title="Không tìm thấy trang" description="Trang không tồn tại">
-  <main class="not-found container">
-    <p class="eyebrow">404</p>
-    <h1>Không tìm thấy trang</h1>
-    <p style="margin-top: 14px;">Đường dẫn bạn truy cập không tồn tại hoặc đã được thay đổi.</p>
-    <a class="button button--primary" href={base}>Quay về trang chủ</a>
+  <main class="site-container grid content-center min-h-[100dvh]">
+    <p class="eyebrow mb-0">404</p>
+    <h1 class="text-[clamp(2.8rem,7vw,5.6rem)]">Không tìm thấy trang</h1>
+    <p class="mt-3.5 text-muted">Đường dẫn bạn truy cập không tồn tại hoặc đã được thay đổi.</p>
+    <a class="btn btn-primary justify-self-start mt-[18px]" href={base}>Quay về trang chủ</a>
   </main>
 </BaseLayout>

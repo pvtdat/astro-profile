@@ -2,25 +2,30 @@
 import { profile } from "../data/profile";
 ---
 
-<section id="contact" class="section section--accent">
-  <div class="container contact-panel">
-    <div class="contact-panel__copy">
-      <p class="eyebrow">Liên hệ</p>
-      <h2 class="section-title__heading">Hãy cùng xây một sản phẩm rõ ràng, đẹp và đủ bền để scale tiếp.</h2>
-      <p>
+<section id="contact" class="section-accent py-[92px] max-[680px]:py-16 max-[480px]:py-[54px]">
+  <div class="site-container relative z-[1] grid grid-cols-[minmax(0,1.15fr)_minmax(280px,0.75fr)] max-[1024px]:grid-cols-1 gap-[38px] items-center rounded-[calc(var(--radius)+10px)] max-[680px]:p-[22px] max-[480px]:p-[18px]">
+    <div>
+      <p class="eyebrow mb-0 light:text-white light:before:bg-[linear-gradient(90deg,#ffffff,transparent)]">Liên hệ</p>
+      <h2 class="mt-4 mb-5 leading-[1.2] light:text-white">Hãy cùng xây một sản phẩm rõ ràng, đẹp và đủ bền để scale tiếp.</h2>
+      <p class="max-w-[60ch] mb-0 text-[#ecfffb] leading-[1.9] max-[480px]:text-base">
         Nếu bạn đang cần một người làm product-facing frontend, backoffice hoặc
         các bài toán có yếu tố CV & AI, mình sẵn sàng trao đổi.
       </p>
     </div>
 
-    <div class="contact-panel__actions">
-      <a class="button button--light" href={`mailto:${profile.email}`}>
+    <div class="grid justify-items-start gap-[18px]">
+      <a class="btn btn-light" href={`mailto:${profile.email}`}>
         {profile.email}
       </a>
 
-      <div class="social-links" aria-label="Mạng xã hội">
+      <div class="flex flex-wrap gap-3.5" aria-label="Mạng xã hội">
         {profile.socials.map((social) => (
-          <a href={social.url} target="_blank" rel="noopener noreferrer">
+          <a
+            class="inline-flex items-center min-h-11 px-1 text-[#f4fffc] font-extrabold hover:text-text hover:underline hover:underline-offset-4"
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {social.label}
           </a>
         ))}

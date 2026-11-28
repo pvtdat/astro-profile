@@ -44,6 +44,28 @@ export type ProjectCertification = {
   created_at: string;
 };
 
+export type Experience = {
+  id: string;
+  kind: "work" | "education";
+  organization: string;
+  title: string;
+  period: string;
+  gpa: string | null;
+  description: string;
+  achievements: string[];
+  logo_src: string | null;
+  logo_alt: string | null;
+  display_order: number;
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ExperienceInput = Omit<
+  Experience,
+  "id" | "created_at" | "updated_at"
+>;
+
 export type Database = {
   public: {
     Tables: {
@@ -58,6 +80,13 @@ export type Database = {
         Row: Project;
         Insert: Partial<ProjectInput> & Pick<ProjectInput, "name" | "role">;
         Update: Partial<ProjectInput>;
+        Relationships: [];
+      };
+      experiences: {
+        Row: Experience;
+        Insert: Partial<ExperienceInput> &
+          Pick<ExperienceInput, "kind" | "organization" | "title" | "period">;
+        Update: Partial<ExperienceInput>;
         Relationships: [];
       };
       project_certifications: {

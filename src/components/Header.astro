@@ -11,17 +11,17 @@ const navigationItems = [
 ];
 ---
 
-<header class="site-header">
-  <nav class="container navigation" aria-label="Điều hướng chính">
-    <a class="logo" href={base} aria-label="Về trang chủ">
-      <span class="logo__text">
-        <strong>Dat Pham</strong>
-        <span>Software Engineer</span>
+<header class="sticky top-0 z-[100] bg-[var(--header-bg)] border-b border-[var(--header-border)] backdrop-blur-[18px] transition-[background-color,border-color] duration-300">
+  <nav class="site-container flex items-center justify-between gap-[18px] min-h-[76px] max-[680px]:min-h-[68px]" aria-label="Điều hướng chính">
+    <a class="inline-flex items-center gap-3.5 min-w-0" href={base} aria-label="Về trang chủ">
+      <span class="grid gap-0.5">
+        <strong class="text-[0.98rem] font-extrabold leading-[1.1]">Dat Pham</strong>
+        <span class="text-muted text-[0.82rem] leading-none max-[680px]:hidden">Software Engineer</span>
       </span>
     </a>
 
-    <div class="navigation__cluster">
-      <ul class="navigation__list">
+    <div class="flex items-center gap-4 max-[1024px]:gap-3">
+      <ul class="flex items-center gap-2 list-none max-[900px]:hidden">
         {
           navigationItems.map((item) => (
             <li
@@ -29,9 +29,15 @@ const navigationItems = [
               data-nav-item
               data-section={item.href.slice(1)}
             >
-              <a href={`${base}${item.href}`}>
+              <a
+                class="relative inline-flex items-center min-h-11 px-4 text-muted text-[0.95rem] font-bold rounded-full transition-[color,background,transform] duration-[180ms] hover:text-text hover:bg-surface-hover"
+                href={`${base}${item.href}`}
+              >
                 <span>{item.label}</span>
-                <span class="navigation__highlight" aria-hidden="true" />
+                <span
+                  class="navigation__highlight absolute inset-x-[22px] bottom-[9px] h-[2px] rounded-full bg-[image:var(--highlight-gradient)] opacity-0 scale-x-[0.8] transition-[opacity,transform] duration-[220ms]"
+                  aria-hidden="true"
+                />
               </a>
             </li>
           ))
@@ -40,22 +46,22 @@ const navigationItems = [
 
       <ThemeToggle id="header-theme-toggle" />
 
-      <a class="button button--secondary navigation__cta" href="#contact">
+      <a class="btn btn-secondary whitespace-nowrap max-[900px]:hidden" href="#contact">
         Liên hệ
       </a>
 
       <button
         id="mobile-menu-toggle"
-        class="navigation__toggle"
+        class="navigation__toggle hidden max-[900px]:inline-flex relative z-[1000] w-11 h-11 p-0 text-text bg-surface border border-border rounded-[12px] cursor-pointer items-center justify-center transition-[background,border-color] duration-[180ms] hover:bg-primary-soft hover:border-border-strong"
         type="button"
         aria-label="Mở menu điều hướng"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <span class="navigation__toggle-icon">
-          <span class="navigation__toggle-bar"></span>
-          <span class="navigation__toggle-bar"></span>
-          <span class="navigation__toggle-bar"></span>
+        <span class="flex flex-col justify-between w-5 h-3.5">
+          <span class="navigation__toggle-bar block w-full h-[2px] bg-text rounded-[2px] origin-center transition-[transform,opacity,background-color] duration-[240ms] ease-[cubic-bezier(0.16,1,0.3,1)]"></span>
+          <span class="navigation__toggle-bar block w-full h-[2px] bg-text rounded-[2px] origin-center transition-[transform,opacity,background-color] duration-[240ms] ease-[cubic-bezier(0.16,1,0.3,1)]"></span>
+          <span class="navigation__toggle-bar block w-full h-[2px] bg-text rounded-[2px] origin-center transition-[transform,opacity,background-color] duration-[240ms] ease-[cubic-bezier(0.16,1,0.3,1)]"></span>
         </span>
       </button>
     </div>
@@ -63,30 +69,37 @@ const navigationItems = [
 
   <div
     id="mobile-menu-backdrop"
-    class="mobile-menu-backdrop"
+    class="hidden"
     aria-hidden="true"
   >
   </div>
-  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
-    <ul class="mobile-menu__list">
+  <div
+    id="mobile-menu"
+    class="mobile-menu fixed inset-0 w-screen h-[100dvh] z-[990] max-w-none m-0 pt-[100px] px-6 pb-10 flex flex-col justify-center items-center bg-[var(--mobile-menu-bg)] backdrop-blur-[28px] opacity-0 invisible -translate-y-full transition-[transform,opacity,visibility] duration-[380ms] ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto"
+    aria-hidden="true"
+  >
+    <ul class="flex flex-col items-center justify-center gap-6 w-full max-w-[440px] list-none my-auto">
       {
         navigationItems.map((item) => (
           <li
-            class="mobile-menu__item"
+            class="mobile-menu__item w-full text-center"
             data-mobile-nav-item
             data-section={item.href.slice(1)}
           >
-            <a href={`${base}${item.href}`}>
+            <a
+              class="flex items-center justify-center w-full px-6 py-4 text-text text-base font-extrabold tracking-[-0.01em] rounded-2xl bg-[var(--mobile-menu-item-bg)] border border-border transition-[color,background,border-color,transform] duration-200"
+              href={`${base}${item.href}`}
+            >
               <span>{item.label}</span>
             </a>
           </li>
         ))
       }
     </ul>
-    <div class="mobile-menu__actions">
+    <div class="w-full max-w-[440px] mt-5 pt-5 border-t border-border flex flex-row gap-3.5 items-center">
       <ThemeToggle id="mobile-menu-theme-toggle" />
       <a
-        class="button button--primary mobile-menu__cta"
+        class="btn btn-primary flex w-full justify-center text-center min-h-[52px] text-[1.1rem]"
         href="#contact"
         data-mobile-close
       >
