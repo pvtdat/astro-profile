@@ -12,62 +12,132 @@ const experiences = await loadExperiences();
     <p class="eyebrow mb-0">Kinh nghiệm &amp; học vấn</p>
     <h2 class="mt-4 mb-[34px]">Quá trình học tập và làm việc</h2>
 
-    <div class="grid gap-[18px]">
+    <div class="experience-timeline grid gap-[18px]">
       {
-        experiences.map((experience) => (
-          <article class="surface-card grid grid-cols-[220px_1fr] max-[1024px]:grid-cols-1 gap-[30px] max-[1024px]:gap-2.5 p-7 max-[680px]:p-[22px] rounded-card items-start">
-            <div class="grid max-[1024px]:grid-cols-[auto_1fr] max-[1024px]:items-center gap-2.5 max-[1024px]:gap-3.5 text-primary font-extrabold text-[0.94rem] font-inter">
-              {experience.logo.src && (
-                <div class="timeline-mark grid w-[72px] h-[72px] max-[1024px]:w-14 max-[1024px]:h-14 overflow-hidden rounded-[20px] max-[1024px]:rounded-2xl">
-                  <img
-                    class="w-full h-full object-contain"
-                    src={assetPath(experience.logo.src)}
-                    alt={experience.logo.alt}
-                    width="72"
-                    height="72"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              )}
-              <p class="mb-0">{experience.period}</p>
-            </div>
-
-            <div>
-              <div class="grid gap-1.5 mb-3.5 max-[1024px]:mb-3">
-                <h3 class="mb-0">
-                  {experience.kind === "education"
-                    ? experience.degree
-                    : experience.role}
-                </h3>
-                <p class="mb-0 text-accent font-bold">
-                  {experience.kind === "education"
-                    ? experience.school
-                    : experience.company}
-                </p>
-                {experience.kind === "education" && (
-                  <p class="timeline-gpa inline-flex items-center w-fit min-h-8 mb-0 px-3 text-primary text-[0.84rem] font-extrabold tracking-[0.04em] rounded-full">
-                    GPA {experience.gpa}/10
-                  </p>
+        experiences.map((experience, idx) => (
+          <div class="experience-timeline__item">
+            <span class="experience-timeline__dot" aria-hidden="true"></span>
+            <article class="surface-card grid grid-cols-[220px_1fr] max-[1024px]:grid-cols-1 gap-[30px] max-[1024px]:gap-2.5 p-7 max-[680px]:p-[22px] rounded-card items-start">
+              <div class="grid max-[1024px]:grid-cols-[auto_1fr] max-[1024px]:items-center gap-2.5 max-[1024px]:gap-3.5 text-primary font-extrabold text-[0.94rem] font-inter">
+                {experience.logo.src && (
+                  <div class="timeline-mark grid w-[72px] h-[72px] max-[1024px]:w-14 max-[1024px]:h-14 overflow-hidden rounded-[20px] max-[1024px]:rounded-2xl">
+                    <img
+                      class="w-full h-full object-contain"
+                      src={assetPath(experience.logo.src)}
+                      alt={experience.logo.alt}
+                      width="72"
+                      height="72"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 )}
+                <p class="mb-0">{experience.period}</p>
               </div>
-              <p class="text-muted leading-[1.65]">{experience.description}</p>
 
-              <ul class="grid gap-2.5 pl-[18px] mt-[18px] list-disc">
-                {experience.achievements.map((achievement) => (
-                  <li class="text-muted leading-[1.65] marker:text-primary">
-                    {achievement
-                      .split("**")
-                      .map((part, index) =>
-                        index % 2 === 1 ? <strong class="text-text font-extrabold">{part}</strong> : part,
-                      )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
+              <div>
+                <div class="grid gap-1.5 mb-3.5 max-[1024px]:mb-3">
+                  <h3 class="mb-0">
+                    {experience.kind === "education"
+                      ? experience.degree
+                      : experience.role}
+                  </h3>
+                  <p class="mb-0 text-accent font-bold">
+                    {experience.kind === "education"
+                      ? experience.school
+                      : experience.company}
+                  </p>
+                  {experience.kind === "education" && (
+                    <p class="timeline-gpa inline-flex items-center w-fit min-h-8 mb-0 px-3 text-primary text-[0.84rem] font-extrabold tracking-[0.04em] rounded-full">
+                      GPA {experience.gpa}/10
+                    </p>
+                  )}
+                </div>
+
+                <div
+                  id={`experience-content-${idx}`}
+                  class="experience-content"
+                  data-experience-content
+                  data-expanded="false"
+                >
+                  <p class="text-muted leading-[1.65]">{experience.description}</p>
+
+                  <ul class="grid gap-2.5 pl-[18px] mt-[18px] list-disc">
+                    {experience.achievements.map((achievement) => (
+                      <li class="text-muted leading-[1.65] marker:text-primary">
+                        {achievement
+                          .split("**")
+                          .map((part, index) =>
+                            index % 2 === 1 ? <strong class="text-text font-extrabold">{part}</strong> : part,
+                          )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <button
+                  type="button"
+                  class="mt-3 inline-flex items-center gap-1.5 text-[0.86rem] font-bold text-primary hover:underline cursor-pointer bg-transparent border-0 p-0 font-inter"
+                  data-experience-toggle
+                  aria-expanded="false"
+                  aria-controls={`experience-content-${idx}`}
+                >
+                  <span data-toggle-label>Xem thêm</span>
+                  <svg
+                    class="w-4 h-4 transition-transform duration-200"
+                    data-toggle-icon
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
         ))
       }
     </div>
   </div>
 </section>
+
+<script>
+  const toggleButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-experience-toggle]",
+  );
+
+  toggleButtons.forEach((button) => {
+    const targetId = button.getAttribute("aria-controls");
+    const content = targetId
+      ? document.getElementById(targetId)
+      : null;
+    const label = button.querySelector<HTMLElement>("[data-toggle-label]");
+    const icon = button.querySelector<SVGElement>("[data-toggle-icon]");
+
+    if (!content) return;
+
+    if (content.scrollHeight <= content.clientHeight + 4) {
+      content.dataset.expanded = "true";
+      button.hidden = true;
+      return;
+    }
+
+    button.addEventListener("click", () => {
+      const isExpanded = content.dataset.expanded === "true";
+      const nextExpanded = !isExpanded;
+      content.dataset.expanded = nextExpanded ? "true" : "false";
+      button.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
+      if (label) {
+        label.textContent = nextExpanded ? "Thu gọn" : "Xem thêm";
+      }
+      if (icon) {
+        icon.style.transform = nextExpanded ? "rotate(180deg)" : "";
+      }
+    });
+  });
+</script>
