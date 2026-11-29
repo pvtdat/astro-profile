@@ -10,6 +10,11 @@ const assetPath = (path: string) => resolveAssetPath(base, path);
 const certificates = await loadCertificates();
 const currentYear = new Date().getFullYear();
 
+Astro.response.headers.set(
+  "Cache-Control",
+  "public, s-maxage=60, stale-while-revalidate=300",
+);
+
 const sortedCertificates = [...certificates].sort((a, b) => {
   if (a.displayOrder !== undefined || b.displayOrder !== undefined) {
     const orderA = a.displayOrder ?? Number.MAX_SAFE_INTEGER;
@@ -173,6 +178,8 @@ const uniqueIssuers = issuerGroups.length;
                 width="1200"
                 height="360"
                 loading="eager"
+                fetchpriority="high"
+                decoding="async"
               />
               <span
                 class="absolute right-[18px] bottom-[18px] inline-flex items-center min-h-[42px] px-3.5 text-[var(--logo-mark-color)] text-[0.8rem] font-extrabold tracking-[0.08em] uppercase bg-[image:var(--logo-mark-bg)] rounded-full shadow-[var(--logo-mark-shadow)] font-inter"
@@ -266,7 +273,7 @@ const uniqueIssuers = issuerGroups.length;
 
       {
         issuerGroups.length > 0 ? (
-          issuerGroups.map((group) => (
+          issuerGroups.map((group, groupIndex) => (
             <section
               class="issuer-section grid gap-5 w-full max-w-full min-w-0 box-border scroll-mt-[100px] transition-opacity duration-[250ms]"
               id={group.id}
@@ -405,7 +412,8 @@ const uniqueIssuers = issuerGroups.length;
                           alt={`Chứng chỉ ${certificate.title} cấp bởi ${certificate.issuer}`}
                           width="800"
                           height="500"
-                          loading={index === 0 ? "eager" : "lazy"}
+                          loading={groupIndex === 0 && index === 0 ? "eager" : "lazy"}
+                          decoding="async"
                           draggable="false"
                         />
                         <span
@@ -522,6 +530,7 @@ const uniqueIssuers = issuerGroups.length;
       data-certificate-image
       src=""
       alt=""
+      decoding="async"
     />
   </dialog>
 

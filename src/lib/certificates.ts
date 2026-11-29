@@ -2,7 +2,10 @@ import {
   certificates as localCertificates,
   type Certificate,
 } from "../data/certificates";
-import { getPublicSupabaseConfig } from "./supabase/public-client";
+import {
+  fetchSupabaseRest,
+  getPublicSupabaseConfig,
+} from "./supabase/public-client";
 
 type SupabaseCertificate = {
   title: string;
@@ -32,22 +35,21 @@ export async function loadCertificates(): Promise<Certificate[]> {
         published: "eq.true",
         order: "display_order.asc",
       });
-      return fetch(`${config.url}/rest/v1/certifications?${query.toString()}`, {
-        headers: {
-          apikey: config.key,
-          Authorization: `Bearer ${config.key}`,
-        },
-      });
+      return fetchSupabaseRest<SupabaseCertificate[]>(
+        `certifications?${query.toString()}`,
+      );
     };
 
-    let response = await fetchRows(true);
-    if (!response.ok && response.status === 400) {
-      response = await fetchRows(false);
+    let data: SupabaseCertificate[];
+    try {
+      data = await fetchRows(true);
+    } catch (err) {
+      if ((err as { status?: number })?.status === 400) {
+        data = await fetchRows(false);
+      } else {
+        throw err;
+      }
     }
-    if (!response.ok) {
-      throw new Error(`Supabase REST HTTP ${response.status}`);
-    }
-    const data = (await response.json()) as SupabaseCertificate[];
     if (!data || data.length === 0) return getLocalCertificates();
 
     const localByKey = new Map(

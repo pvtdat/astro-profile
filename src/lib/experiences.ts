@@ -2,7 +2,10 @@ import {
   experiences as localExperiences,
   type ExperienceItem,
 } from "../data/experience";
-import { getPublicSupabaseConfig } from "./supabase/public-client";
+import {
+  fetchSupabaseRest,
+  getPublicSupabaseConfig,
+} from "./supabase/public-client";
 
 type SupabaseExperience = {
   id: string;
@@ -32,21 +35,9 @@ export async function loadExperiences(): Promise<ExperienceItem[]> {
       order: "display_order.asc",
     });
 
-    const response = await fetch(
-      `${config.url}/rest/v1/experiences?${query.toString()}`,
-      {
-        headers: {
-          apikey: config.key,
-          Authorization: `Bearer ${config.key}`,
-        },
-      },
+    const data = await fetchSupabaseRest<SupabaseExperience[]>(
+      `experiences?${query.toString()}`,
     );
-
-    if (!response.ok) {
-      throw new Error(`Supabase REST HTTP ${response.status}`);
-    }
-
-    const data = (await response.json()) as SupabaseExperience[];
     if (!data || data.length === 0) return getLocalExperiences();
 
     return data.map((item) => {
