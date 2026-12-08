@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { getPublicSupabaseConfig } from "../lib/supabase/public-client";
 
 interface Props {
   title: string;
@@ -18,6 +19,15 @@ const goatcounterBaseUrl =
   import.meta.env.PUBLIC_GOATCOUNTER_URL ?? "https://datpham.goatcounter.com";
 const goatcounterEndpoint =
   import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT ?? `${goatcounterBaseUrl}/count`;
+const supabaseOrigin = (() => {
+  const url = getPublicSupabaseConfig()?.url;
+  if (!url) return null;
+  try {
+    return new URL(url).origin;
+  } catch {
+    return null;
+  }
+})();
 ---
 
 <!doctype html>
@@ -98,6 +108,14 @@ const goatcounterEndpoint =
 
     <link rel="icon" type="image/svg+xml" href={faviconPath} />
     <link rel="canonical" href={canonicalURL} />
+    {
+      supabaseOrigin && (
+        <>
+          <link rel="dns-prefetch" href={supabaseOrigin} />
+          <link rel="preconnect" href={supabaseOrigin} crossorigin />
+        </>
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />

@@ -14,11 +14,16 @@ import type { Experience } from "@/types/database";
 export function ExperienceForm({ experience }: { experience?: Experience }) {
   const [message, setMessage] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(
+    experience?.logo_src || null,
+  );
+  const [isNewUpload, setIsNewUpload] = useState(false);
 
   const {
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
   } = useForm<ExperienceFormValues>({
     resolver: zodResolver(experienceSchema),
@@ -53,11 +58,56 @@ export function ExperienceForm({ experience }: { experience?: Experience }) {
 
   const kind = watch("kind");
 
+  const handleLogoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setValue("logo_src", file.name, { shouldValidate: true });
+      const objectUrl = URL.createObjectURL(file);
+      setPreviewUrl(objectUrl);
+      setIsNewUpload(true);
+    }
+  };
+
+  const handleRemoveLogo = () => {
+    setPreviewUrl(null);
+    setIsNewUpload(false);
+    setValue("logo_src", "");
+    const fileInput = document.querySelector<HTMLInputElement>("#logo");
+    if (fileInput) {
+      fileInput.value = "";
+    }
+  };
+
   async function submit(values: ExperienceFormValues) {
     setSaving(true);
     setMessage(null);
     try {
       const supabase = createClient();
+      let logoSrc = previewUrl
+        ? experience?.logo_src || values.logo_src || null
+        : null;
+      const file = (document.querySelector<HTMLInputElement>("#logo")?.files ??
+        [])[0];
+
+      if (file) {
+        if (
+          !/[.]((jpe?g)|(png)|(webp))$/i.test(file.name) ||
+          file.size > 5 * 1024 * 1024
+        ) {
+          throw new Error(
+            "Logo must be JPG, PNG, or WEBP and no larger than 5 MB.",
+          );
+        }
+
+        const path = `${experience?.id ?? crypto.randomUUID()}/${file.name}`;
+        const upload = await supabase.storage
+          .from("experiences")
+          .upload(path, file, { upsert: true });
+        if (upload.error) throw upload.error;
+
+        logoSrc = supabase.storage.from("experiences").getPublicUrl(path).data
+          .publicUrl;
+      }
 
       const payload = {
         kind: values.kind,
@@ -70,7 +120,7 @@ export function ExperienceForm({ experience }: { experience?: Experience }) {
           .split(/\r?\n/)
           .map((line) => line.trim())
           .filter(Boolean),
-        logo_src: values.logo_src || null,
+        logo_src: logoSrc || null,
         logo_alt: values.logo_alt || values.organization || null,
         display_order: values.display_order,
         published: values.published,
@@ -91,7 +141,11 @@ export function ExperienceForm({ experience }: { experience?: Experience }) {
     } catch (error) {
       console.error("Failed to save experience", error);
       setMessage(
-        error instanceof Error ? error.message : "Failed to save experience.",
+        error instanceof Error && error.message.includes("Bucket not found")
+          ? "Storage bucket 'experiences' is missing. Run supabase/migrations/006_experiences_storage.sql in Supabase SQL Editor."
+          : error instanceof Error
+            ? error.message
+            : "Failed to save experience.",
       );
     } finally {
       setSaving(false);
@@ -179,19 +233,75 @@ export function ExperienceForm({ experience }: { experience?: Experience }) {
         {field("display_order", "Display order", "number", "0")}
 
         {field(
-          "logo_src",
-          "Logo path or URL",
-          "text",
-          "experience/dxp-software.png",
-          "Relative path in public/ or full https:// URL",
-        )}
-
-        {field(
           "logo_alt",
           "Logo alt text",
           "text",
           "DXP Software",
           "Defaults to organization name if left empty.",
+        )}
+      </div>
+
+      <div className="space-y-3">
+        <label className="block text-sm font-semibold">
+          Organization logo
+          <input
+            id="logo"
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp"
+            onChange={handleLogoChange}
+            className="mt-2 block w-full cursor-pointer border border-dashed border-[var(--line)] bg-white px-3 py-4 text-sm"
+          />
+        </label>
+        <span className="block text-xs text-slate-500">
+          Accepts JPG, PNG, WEBP up to 5 MB.
+        </span>
+
+        {previewUrl && (
+          <div className="mt-3 rounded border border-[var(--line)] bg-white p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-moss">
+                  Logo Review / Preview
+                </span>
+                {isNewUpload ? (
+                  <span className="rounded bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                    New file chosen
+                  </span>
+                ) : (
+                  <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                    Current logo
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-3">
+                {/^https?:\/\//i.test(previewUrl) && (
+                  <a
+                    href={previewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-moss hover:underline"
+                  >
+                    Open in new tab ↗
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={handleRemoveLogo}
+                  className="text-xs font-semibold text-red-600 hover:text-red-800 hover:underline"
+                >
+                  Remove logo
+                </button>
+              </div>
+            </div>
+            <div className="flex max-h-48 w-full items-center justify-center overflow-hidden rounded border border-[var(--line)] bg-[var(--paper)] p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={previewUrl}
+                alt="Organization logo preview"
+                className="max-h-36 max-w-full rounded object-contain shadow-sm"
+              />
+            </div>
+          </div>
         )}
       </div>
 
