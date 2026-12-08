@@ -31,6 +31,7 @@ async function fetchPublicCounterJson(
   const encodedPath = encodeURIComponent(normalizePath(path));
   const response = await fetch(`${baseUrl}/counter/${encodedPath}.json`, {
     cache: "no-store",
+    signal: AbortSignal.timeout(3_000),
   });
   if (!response.ok) return undefined;
   const payload = (await response.json()) as {
@@ -60,6 +61,7 @@ async function fetchApiHits(
     {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
+      signal: AbortSignal.timeout(3_000),
     },
   );
   if (!response.ok) {
