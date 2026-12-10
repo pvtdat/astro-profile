@@ -449,11 +449,9 @@
   }
 
   .timeline-mark {
-    background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--primary) 34%, var(--surface) 66%),
-      color-mix(in srgb, var(--accent) 28%, var(--surface) 72%)
-    );
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--primary) 34%, var(--surface) 66%),
+        color-mix(in srgb, var(--accent) 28%, var(--surface) 72%));
     border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
     box-shadow:
       0 18px 36px rgb(5 19 27 / 14%),
@@ -476,12 +474,10 @@
     bottom: 34px;
     left: 11px;
     width: 2px;
-    background: linear-gradient(
-      to bottom,
-      var(--primary),
-      color-mix(in srgb, var(--primary) 35%, var(--border)) 40%,
-      color-mix(in srgb, var(--border-strong) 80%, transparent)
-    );
+    background: linear-gradient(to bottom,
+        var(--primary),
+        color-mix(in srgb, var(--primary) 35%, var(--border)) 40%,
+        color-mix(in srgb, var(--border-strong) 80%, transparent));
     border-radius: 999px;
   }
 
@@ -503,7 +499,7 @@
     z-index: 1;
   }
 
-  .experience-timeline__item:first-child .experience-timeline__dot {
+  .experience-timeline__item[data-current="true"] .experience-timeline__dot {
     background: var(--primary);
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 24%, transparent);
   }
@@ -562,12 +558,10 @@
   }
 
   .mascot-button {
-    background: radial-gradient(
-      circle at 35% 25%,
-      rgba(180, 255, 245, 0.45) 0%,
-      rgba(108, 235, 213, 0.22) 45%,
-      rgba(8, 18, 30, 0.95) 90%
-    );
+    background: radial-gradient(circle at 35% 25%,
+        rgba(180, 255, 245, 0.45) 0%,
+        rgba(108, 235, 213, 0.22) 45%,
+        rgba(8, 18, 30, 0.95) 90%);
     border: 1px solid rgb(108 235 213 / 45%);
     box-shadow:
       0 16px 36px rgb(0 0 0 / 55%),
@@ -579,12 +573,10 @@
   }
 
   :root[data-theme="light"] .mascot-button {
-    background: radial-gradient(
-      circle at 35% 25%,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(13, 148, 136, 0.18) 50%,
-      rgba(240, 253, 250, 0.9) 90%
-    );
+    background: radial-gradient(circle at 35% 25%,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(13, 148, 136, 0.18) 50%,
+        rgba(240, 253, 250, 0.9) 90%);
     border: 1px solid rgba(13, 148, 136, 0.35);
     box-shadow:
       0 12px 30px rgba(15, 23, 42, 0.12),
@@ -604,14 +596,12 @@
   }
 
   .mascot-img {
-    filter: drop-shadow(0 6px 12px rgb(108 235 213 / 40%))
-      drop-shadow(0 2px 4px rgb(0 0 0 / 50%));
+    filter: drop-shadow(0 6px 12px rgb(108 235 213 / 40%)) drop-shadow(0 2px 4px rgb(0 0 0 / 50%));
     transform: translateZ(12px);
   }
 
   :root[data-theme="light"] .mascot-img {
-    filter: drop-shadow(0 4px 8px rgba(13, 148, 136, 0.35))
-      drop-shadow(0 2px 4px rgba(15, 23, 42, 0.15));
+    filter: drop-shadow(0 4px 8px rgba(13, 148, 136, 0.35)) drop-shadow(0 2px 4px rgba(15, 23, 42, 0.15));
   }
 
   .mascot-button:hover .mascot-img {
@@ -740,42 +730,52 @@
 }
 
 @keyframes mascot3DFloat {
+
   0%,
   100% {
     transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) rotateZ(0deg);
   }
+
   20% {
     transform: translate3d(14px, -18px, 15px) rotateY(14deg) rotateX(-8deg) rotateZ(4deg);
   }
+
   40% {
     transform: translate3d(26px, -4px, 5px) rotateY(20deg) rotateX(5deg) rotateZ(-3deg);
   }
+
   60% {
     transform: translate3d(15px, -16px, -12px) rotateY(-10deg) rotateX(-6deg) rotateZ(-6deg);
   }
+
   80% {
     transform: translate3d(-5px, -8px, -6px) rotateY(-16deg) rotateX(3deg) rotateZ(4deg);
   }
 }
 
 @keyframes shadow3DFloat {
+
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
     opacity: 0.6;
   }
+
   20% {
     transform: translate3d(14px, 0, 0) scale(0.55);
     opacity: 0.2;
   }
+
   40% {
     transform: translate3d(26px, 0, 0) scale(1.12);
     opacity: 0.78;
   }
+
   60% {
     transform: translate3d(15px, 0, 0) scale(0.58);
     opacity: 0.28;
   }
+
   80% {
     transform: translate3d(-5px, 0, 0) scale(0.92);
     opacity: 0.55;

@@ -15,7 +15,10 @@ const experiences = await loadExperiences();
     <div class="experience-timeline grid gap-[18px]">
       {
         experiences.map((experience, idx) => (
-          <div class="experience-timeline__item">
+          <div
+            class="experience-timeline__item"
+            data-current={/(?:hiện\s+tại|present)\s*$/iu.test(experience.period.normalize("NFC")) ? "true" : "false"}
+          >
             <span class="experience-timeline__dot" aria-hidden="true"></span>
             <article class="surface-card grid grid-cols-[220px_1fr] max-[1024px]:grid-cols-1 gap-[30px] max-[1024px]:gap-2.5 p-7 max-[680px]:p-[22px] rounded-card items-start">
               <div class="grid max-[1024px]:grid-cols-[auto_1fr] max-[1024px]:items-center gap-2.5 max-[1024px]:gap-3.5 text-primary font-extrabold text-[0.94rem] font-inter">

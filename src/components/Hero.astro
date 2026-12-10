@@ -1,21 +1,19 @@
 ---
 import { profile } from "../data/profile";
+import { loadHero } from "../lib/hero";
+import { resolveAssetPath } from "../lib/asset-path";
 
 const base = import.meta.env.BASE_URL;
-const avatarPath = `${base}${profile.avatar}`;
+const hero = await loadHero();
+const avatarPath = hero?.avatar_url ? resolveAssetPath(base, hero.avatar_url) : null;
 const cvPath = profile.cvPath ? `${base}${profile.cvPath}` : undefined;
 
-const heroHighlights = [
-  "Web product systems",
-  "Backoffice workflows",
-  "Machine Learning",
-  "Computer Vision",
-];
+const heroHighlights = hero?.keywords ?? [];
 
-const heroStats = [
-  { value: "2+", label: "năm kinh nghiệm" },
-  { value: "4", label: "lĩnh vực chính" },
-];
+const heroStats = hero ? [
+  { value: hero.experience_value, label: "năm kinh nghiệm" },
+  { value: hero.primary_fields_value, label: "lĩnh vực chính" },
+] : [];
 ---
 
 <section
@@ -67,21 +65,20 @@ const heroStats = [
 
   <div class="grid gap-[18px] max-[1024px]:max-w-[620px]">
     <div class="hero-portrait">
-      <img
+      {avatarPath && <img
         class="w-full aspect-square object-cover rounded-[24px] shadow-[0_24px_60px_rgb(0_0_0_/_26%)]"
         src={avatarPath}
         alt={`Ảnh đại diện của ${profile.name}`}
         width="520"
         height="520"
         loading="eager"
-      />
+      />}
 
-      <div class="hero__floating-card absolute inset-x-9 bottom-9 max-[680px]:inset-x-[18px] max-[680px]:bottom-[18px] grid gap-2 max-w-[340px] max-[680px]:max-w-none px-5 py-[18px] max-[680px]:p-4 bg-[var(--hero-floating-bg)] border border-[var(--hero-floating-border)] rounded-[20px] shadow-theme backdrop-blur-[14px] transition-[background-color,border-color] duration-300">
+      <div class="hero__floating-card absolute inset-x-9 bottom-9 max-[680px]:inset-x-[18px] max-[680px]:bottom-[18px] grid gap-2 max-w-[340px] max-[680px]:max-w-none px-5 py-[18px] max-[680px]:p-4 bg-[var(--hero-floating-bg)] border border-[var(--hero-floating-border)] rounded-[20px] shadow-theme transition-[background-color,border-color] duration-300">
         <span class="eyebrow mb-0 text-[0.72rem]">Current focus</span>
-        <strong class="text-base leading-[1.4]">Product engineering with systems thinking</strong>
+        <strong class="text-base leading-[1.4]">AI R&D & Product Engineering</strong>
         <p class="mb-0 text-muted text-[0.92rem] leading-[1.6]">
-          Mình thích biến nhu cầu vận hành phức tạp thành giao diện gọn, rõ và
-          dễ mở rộng.
+          Mình thích kết hợp nghiên cứu AI và tư duy hệ thống để biến các bài toán dữ liệu, vận hành phức tạp thành sản phẩm gọn, rõ ràng và dễ mở rộng.
         </p>
       </div>
     </div>

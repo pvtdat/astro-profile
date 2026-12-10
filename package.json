@@ -3,6 +3,9 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "workspaces": [
     "apps/admin"
   ],
@@ -12,16 +15,17 @@
     "start": "astro dev",
     "build": "astro build",
     "build:admin": "npm --workspace apps/admin run build",
+    "test:supabase": "node --test tests/supabase-public-client.test.mjs",
     "migrate:certificates": "node scripts/migrate-certificates-to-supabase.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/vercel": "^8.2.11",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/vercel": "^12.0.1",
     "@supabase/supabase-js": "^2.57.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^5.13.0",
+    "astro": "^7.5.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.2"
   }

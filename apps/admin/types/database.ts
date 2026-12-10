@@ -66,9 +66,27 @@ export type ExperienceInput = Omit<
   "id" | "created_at" | "updated_at"
 >;
 
+export type PortfolioHero = {
+  id: string;
+  avatar_url: string | null;
+  experience_value: string;
+  primary_fields_value: string;
+  keywords: string[];
+  created_at: string;
+  updated_at: string;
+};
+
+export type PortfolioHeroInput = Omit<PortfolioHero, "created_at" | "updated_at">;
+
 export type Database = {
   public: {
     Tables: {
+      portfolio_hero: {
+        Row: PortfolioHero;
+        Insert: PortfolioHeroInput;
+        Update: Partial<PortfolioHeroInput>;
+        Relationships: [];
+      };
       certifications: {
         Row: Certification;
         Insert: Partial<CertificationInput> &
