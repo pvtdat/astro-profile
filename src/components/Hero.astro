@@ -54,17 +54,17 @@ const heroStats = hero ? [
       </a>
     </div>
 
-    <ul class="flex flex-wrap gap-2.5 list-none" aria-label="Điểm mạnh nổi bật">
+    {heroHighlights.length > 0 && <ul class="flex flex-wrap gap-2.5 list-none" aria-label="Điểm mạnh nổi bật">
       {heroHighlights.map((item) => (
         <li class="inline-flex items-center min-h-[38px] px-3.5 text-muted-strong text-[0.86rem] font-bold bg-surface border border-border rounded-full transition-[background-color,border-color] duration-200">
           {item}
         </li>
       ))}
-    </ul>
+    </ul>}
   </div>
 
   <div class="grid gap-[18px] max-[1024px]:max-w-[620px]">
-    <div class="hero-portrait">
+    <div class:list={["hero-portrait", { "hero-portrait--without-image": !avatarPath }]}>
       {avatarPath && <img
         class="w-full aspect-square object-cover rounded-[24px] shadow-[0_24px_60px_rgb(0_0_0_/_26%)]"
         src={avatarPath}
@@ -74,7 +74,12 @@ const heroStats = hero ? [
         loading="eager"
       />}
 
-      <div class="hero__floating-card absolute inset-x-9 bottom-9 max-[680px]:inset-x-[18px] max-[680px]:bottom-[18px] grid gap-2 max-w-[340px] max-[680px]:max-w-none px-5 py-[18px] max-[680px]:p-4 bg-[var(--hero-floating-bg)] border border-[var(--hero-floating-border)] rounded-[20px] shadow-theme transition-[background-color,border-color] duration-300">
+      <div class:list={[
+        "hero__floating-card grid gap-2 px-5 py-[18px] max-[680px]:p-4 bg-[var(--hero-floating-bg)] border border-[var(--hero-floating-border)] rounded-[20px] shadow-theme transition-[background-color,border-color] duration-300",
+        avatarPath
+          ? "absolute inset-x-9 bottom-9 max-[680px]:inset-x-[18px] max-[680px]:bottom-[18px] max-w-[340px] max-[680px]:max-w-none"
+          : "relative",
+      ]}>
         <span class="eyebrow mb-0 text-[0.72rem]">Current focus</span>
         <strong class="text-base leading-[1.4]">AI R&D & Product Engineering</strong>
         <p class="mb-0 text-muted text-[0.92rem] leading-[1.6]">
@@ -83,7 +88,7 @@ const heroStats = hero ? [
       </div>
     </div>
 
-    <dl class="grid grid-cols-2 max-[680px]:grid-cols-1 gap-3">
+    {heroStats.length > 0 && <dl class="grid grid-cols-2 max-[680px]:grid-cols-1 gap-3">
       {heroStats.map((stat) => (
         <div class="grid gap-1 min-h-[108px] max-[680px]:min-h-0 p-[18px] border border-border rounded-[22px] bg-[var(--hero-stat-bg)] shadow-theme-soft transition-[background-color,border-color] duration-300">
           <dt class="text-primary font-playfair text-[2.1rem] font-bold leading-[1.2]">
@@ -94,6 +99,6 @@ const heroStats = hero ? [
           </dd>
         </div>
       ))}
-    </dl>
+    </dl>}
   </div>
 </section>

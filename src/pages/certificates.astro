@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ThemeToggle from "../components/ThemeToggle.astro";
+import HeaderActions from "../components/HeaderActions.astro";
 import { loadCertificates } from "../lib/certificates";
 import { resolveAssetPath } from "../lib/asset-path";
 import { profile } from "../data/profile";
@@ -81,7 +81,7 @@ const uniqueIssuers = issuerGroups.length;
         </span>
       </a>
 
-      <div class="flex items-center gap-4 max-[1024px]:gap-3">
+      <div class="flex items-center gap-1">
         <ul class="flex items-center gap-2 list-none max-[900px]:hidden">
           <li class="navigation__item is-active">
             <a
@@ -90,19 +90,11 @@ const uniqueIssuers = issuerGroups.length;
               aria-current="page"
             >
               <span>Chứng chỉ</span>
-              <span
-                class="navigation__highlight absolute inset-x-[22px] bottom-[9px] h-[2px] rounded-full bg-[image:var(--highlight-gradient)] opacity-0 scale-x-[0.8] transition-[opacity,transform] duration-[220ms]"
-                aria-hidden="true"
-              ></span>
             </a>
           </li>
         </ul>
 
-        <ThemeToggle id="certificate-theme-toggle" />
-
-        <a class="btn btn-secondary whitespace-nowrap max-[900px]:hidden" href={base}>
-          Về trang chủ
-        </a>
+        <HeaderActions page="certificates" />
       </div>
     </nav>
   </header>

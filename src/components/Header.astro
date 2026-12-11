@@ -1,5 +1,5 @@
 ---
-import ThemeToggle from "./ThemeToggle.astro";
+import HeaderActions from "./HeaderActions.astro";
 
 const base = import.meta.env.BASE_URL;
 
@@ -20,7 +20,7 @@ const navigationItems = [
       </span>
     </a>
 
-    <div class="flex items-center gap-4 max-[1024px]:gap-3">
+    <div class="flex items-center gap-1">
       <ul class="flex items-center gap-2 list-none max-[900px]:hidden">
         {
           navigationItems.map((item) => (
@@ -34,21 +34,13 @@ const navigationItems = [
                 href={`${base}${item.href}`}
               >
                 <span>{item.label}</span>
-                <span
-                  class="navigation__highlight absolute inset-x-[22px] bottom-[9px] h-[2px] rounded-full bg-[image:var(--highlight-gradient)] opacity-0 scale-x-[0.8] transition-[opacity,transform] duration-[220ms]"
-                  aria-hidden="true"
-                />
               </a>
             </li>
           ))
         }
       </ul>
 
-      <ThemeToggle id="header-theme-toggle" />
-
-      <a class="btn btn-secondary whitespace-nowrap max-[900px]:hidden" href="#contact">
-        Liên hệ
-      </a>
+      <HeaderActions />
 
       <button
         id="mobile-menu-toggle"
@@ -96,16 +88,6 @@ const navigationItems = [
         ))
       }
     </ul>
-    <div class="w-full max-w-[440px] mt-5 pt-5 border-t border-border flex flex-row gap-3.5 items-center">
-      <ThemeToggle id="mobile-menu-theme-toggle" />
-      <a
-        class="btn btn-primary flex w-full justify-center text-center min-h-[52px] text-[1.1rem]"
-        href="#contact"
-        data-mobile-close
-      >
-        Liên hệ
-      </a>
-    </div>
   </div>
 </header>
 
@@ -123,6 +105,12 @@ const navigationItems = [
 
   const toggleMobileMenu = (open?: boolean) => {
     isMobileMenuOpen = open ?? !isMobileMenuOpen;
+
+    if (isMobileMenuOpen) {
+      document.querySelectorAll<HTMLDetailsElement>("[data-header-actions]").forEach((dropdown) => {
+        dropdown.open = false;
+      });
+    }
 
     if (mobileToggleBtn) {
       mobileToggleBtn.classList.toggle("is-open", isMobileMenuOpen);

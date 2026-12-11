@@ -78,9 +78,28 @@ export type PortfolioHero = {
 
 export type PortfolioHeroInput = Omit<PortfolioHero, "created_at" | "updated_at">;
 
+export type SkillGroup = {
+  id: string;
+  title: string;
+  items: string[];
+  core_skills: string[];
+  display_order: number;
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type SkillGroupInput = Omit<SkillGroup, "id" | "created_at" | "updated_at">;
+
 export type Database = {
   public: {
     Tables: {
+      skill_groups: {
+        Row: SkillGroup;
+        Insert: SkillGroupInput;
+        Update: Partial<SkillGroupInput>;
+        Relationships: [];
+      };
       portfolio_hero: {
         Row: PortfolioHero;
         Insert: PortfolioHeroInput;

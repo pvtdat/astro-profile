@@ -31,6 +31,12 @@ npm run preview
 
 ## Supabase requests
 
+Astro đọc cấu hình từ `.env` ở thư mục gốc, độc lập với `apps/admin/.env`.
+Đặt `PUBLIC_SUPABASE_URL` và `PUBLIC_SUPABASE_PUBLISHABLE_KEY` trỏ đến cùng
+project Supabase của Admin CMS (tương ứng với hai biến `NEXT_PUBLIC_SUPABASE_*`
+trong admin), rồi khởi động lại `npm run dev`. Khi deploy, cấu hình hai biến
+`PUBLIC_SUPABASE_*` trong môi trường frontend trước khi build/deploy.
+
 Public portfolio dùng timeout 10 giây và thử lại một lần cho lỗi mạng, timeout
 hoặc HTTP 408/429/500/502/503/504. Các request cùng query được gộp và kết quả
 được cache 60 giây. Nếu upstream tạm lỗi, dữ liệu đã đọc thành công được dùng
@@ -43,7 +49,7 @@ Chạy kiểm thử xử lý request bằng `npm run test:supabase`.
 
 - `src/data/profile.ts`: thông tin cá nhân, email, CV và mạng xã hội.
 - Avatar, chỉ số kinh nghiệm/lĩnh vực và từ khóa Hero: quản lý tại `/hero` trong Admin CMS sau khi chạy `supabase/migrations/007_portfolio_hero.sql`. Xem `apps/admin/README.md`.
-- `src/data/skills.ts`: kỹ năng.
+- Nhóm công nghệ/kỹ năng: quản lý tại `/skills` trong Admin CMS sau khi chạy `supabase/migrations/008_skill_groups.sql`.
 - `src/data/experience.ts`: kinh nghiệm làm việc.
 - `src/data/projects.ts`: các dự án.
 - `public/avatar-placeholder.jpg`: avatar ban đầu được tham chiếu trong dữ liệu seed của Hero; có thể thay bằng URL hoặc upload trong Admin CMS.

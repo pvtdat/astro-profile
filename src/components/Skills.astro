@@ -1,8 +1,10 @@
 ---
-import { skillGroups } from "../data/skills";
+import { loadSkillGroups } from "../lib/skills";
+
+const skillGroups = await loadSkillGroups();
 ---
 
-<section id="skills" class="py-[108px] max-[680px]:py-16 max-[480px]:py-[54px]">
+{skillGroups.length > 0 && <section id="skills" class="py-[108px] max-[680px]:py-16 max-[480px]:py-[54px]">
   <div class="site-container">
     <p class="eyebrow mb-0">Kỹ năng</p>
     <h2 class="mt-4 mb-[34px]">Công nghệ thường sử dụng</h2>
@@ -29,4 +31,4 @@ import { skillGroups } from "../data/skills";
       }
     </div>
   </div>
-</section>
+</section>}

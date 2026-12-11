@@ -1,0 +1,94 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  page?: "home" | "certificates";
+}
+
+const { page = "home" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const isCertificates = page === "certificates";
+---
+
+<details class="header-actions relative shrink-0" data-header-actions>
+  <summary aria-label="Mở tùy chọn" class="inline-flex size-11 cursor-pointer list-none items-center justify-center text-muted transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
+    <svg class="header-actions__chevron size-5 transition-transform motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </summary>
+
+  <div class="absolute right-0 top-full z-20 mt-3 w-[260px] max-w-[calc(100vw-32px)] rounded-[20px] border border-border bg-background-soft p-2 shadow-theme">
+    <div class="flex min-h-[60px] items-center justify-between gap-4 border-b border-border px-3 pb-2">
+      <span class="text-[0.9rem] font-bold text-muted-strong">Giao diện sáng / tối</span>
+      <ThemeToggle id={`${page}-actions-theme-toggle`} />
+    </div>
+    <nav class="grid gap-1 pt-2" aria-label="Điều hướng bổ sung">
+      <a class="header-actions__link" href={isCertificates ? base : `${base}certificates/`}>
+        {isCertificates ? "Về trang chủ" : "Chứng chỉ"}
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a class="header-actions__link" href={`${base}#contact`}>
+        Liên hệ
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</details>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details[open] .header-actions__chevron {
+    transform: rotate(180deg);
+  }
+
+  .header-actions__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .header-actions__link:hover,
+  .header-actions__link:focus-visible {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>("[data-header-actions]").forEach((dropdown) => {
+    const trigger = dropdown.querySelector("summary");
+
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Node && !dropdown.contains(event.target)) {
+        dropdown.open = false;
+      }
+    });
+
+    dropdown.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && dropdown.open) {
+        event.preventDefault();
+        dropdown.open = false;
+        trigger?.focus();
+      }
+    });
+
+    dropdown.addEventListener("focusout", (event) => {
+      if (!(event.relatedTarget instanceof Node) || !dropdown.contains(event.relatedTarget)) {
+        dropdown.open = false;
+      }
+    });
+
+    dropdown.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        dropdown.open = false;
+      });
+    });
+  });
+</script>

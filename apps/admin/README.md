@@ -30,7 +30,22 @@ npm run dev:admin
 
 The Astro portfolio remains available through the existing `npm run dev` command. Do not expose a service role key in this app's browser environment.
 
-## Portfolio Hero
+## Skills / Technologies
+
+Apply `supabase/migrations/008_skill_groups.sql` after the existing migrations,
+before deploying the frontend. It creates `skill_groups` and seeds all six
+existing technology groups, preserving their order and highlighted technologies.
+
+Open **Skills / Technologies** (`/skills`) to create, view, edit, or delete groups.
+Enter technologies and highlighted technologies one per line. Remove a line to
+delete a technology; highlighted entries must also be present in the technology
+list. Display order controls group order; uncheck Published to hide a group.
+Public reads expose only published groups; admin/editor accounts can manage all
+groups through RLS. The frontend reads Supabase without a hardcoded fallback,
+so deleting/unpublishing every group hides this section. The existing REST and
+homepage CDN caches apply to changes.
+
+## Portfolio Hero configuration
 
 Apply migrations `001` through `007` in order. Migration
 `supabase/migrations/007_portfolio_hero.sql` creates the singleton

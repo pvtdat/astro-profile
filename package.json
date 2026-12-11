@@ -16,6 +16,7 @@
     "build": "astro build",
     "build:admin": "npm --workspace apps/admin run build",
     "test:supabase": "node --test tests/supabase-public-client.test.mjs",
+    "test:skills": "node --test tests/skills.test.mjs",
     "migrate:certificates": "node scripts/migrate-certificates-to-supabase.mjs",
     "preview": "astro preview",
     "astro": "astro"
