@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -14,6 +14,8 @@ const emptyValues: SkillGroupFormValues = {
 
 export function SkillGroupManager({ groups }: { groups: SkillGroup[] }) {
   const router = useRouter();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -21,6 +23,28 @@ export function SkillGroupManager({ groups }: { groups: SkillGroup[] }) {
   const { register, handleSubmit, reset, formState: { errors } } = useForm<SkillGroupFormValues>({
     resolver: zodResolver(skillGroupSchema), defaultValues: emptyValues,
   });
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!isOpen) {
+      dialog.close();
+      return;
+    }
+    dialog.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      dialog.close();
+    };
+  }, [isOpen]);
+
+  function closeDialog() {
+    if (busy) return;
+    setIsOpen(false);
+    setError(null);
+  }
 
   function edit(group: SkillGroup | null) {
     setEditingId(group?.id ?? null);
@@ -33,6 +57,7 @@ export function SkillGroupManager({ groups }: { groups: SkillGroup[] }) {
     } : emptyValues);
     setError(null);
     setMessage(null);
+    setIsOpen(true);
   }
 
   async function save(values: SkillGroupFormValues) {
@@ -52,7 +77,9 @@ export function SkillGroupManager({ groups }: { groups: SkillGroup[] }) {
         ? await supabase.from("skill_groups").update(payload).eq("id", editingId).select("id").single()
         : await supabase.from("skill_groups").insert(payload).select("id").single();
       if (result.error) throw result.error;
-      edit(null);
+      setIsOpen(false);
+      setEditingId(null);
+      reset(emptyValues);
       setMessage("Skill group saved.");
       router.refresh();
     } catch (cause) {
@@ -70,7 +97,6 @@ export function SkillGroupManager({ groups }: { groups: SkillGroup[] }) {
     try {
       const result = await createClient().from("skill_groups").delete().eq("id", group.id).select("id").single();
       if (result.error) throw result.error;
-      if (editingId === group.id) edit(null);
       setMessage("Skill group deleted.");
       router.refresh();
     } catch (cause) {
@@ -84,8 +110,11 @@ export function SkillGroupManager({ groups }: { groups: SkillGroup[] }) {
 
   return (
     <div className="space-y-8">
-      {error && <p role="alert" className="border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && !isOpen && <p role="alert" className="border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       {message && <p role="status" className="border border-[var(--line)] bg-white p-3 text-sm">{message}</p>}
+      <div className="flex justify-end">
+        <button type="button" disabled={busy} onClick={() => edit(null)} className="bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-moss disabled:opacity-50">New skill group</button>
+      </div>
       <div className="overflow-x-auto border border-[var(--line)] bg-white">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-[var(--paper)] text-xs uppercase text-slate-500">
@@ -104,41 +133,52 @@ export function SkillGroupManager({ groups }: { groups: SkillGroup[] }) {
                 </td>
               </tr>
             ))}
-            {groups.length === 0 && <tr><td colSpan={5} className="p-8 text-center text-slate-600">No skill groups yet. Create one below.</td></tr>}
+            {groups.length === 0 && <tr><td colSpan={5} className="p-8 text-center text-slate-600">No skill groups yet. Select New skill group to create one.</td></tr>}
           </tbody>
         </table>
       </div>
 
-      <form onSubmit={handleSubmit(save)} className="max-w-3xl">
-        <h2 className="mb-5 text-2xl font-bold">{editingId ? "Edit skill group" : "New skill group"}</h2>
-        <fieldset disabled={busy} className="space-y-5 disabled:opacity-60">
-          <label className="block text-sm font-semibold">
-            Group title
-            <input {...register("title")} maxLength={120} className={inputClass} />
-            {errors.title && <span className="mt-1 block text-xs text-red-700">{errors.title.message}</span>}
-          </label>
-          <label className="block text-sm font-semibold">
-            Technologies (one per line, in display order)
-            <textarea {...register("items")} rows={8} className={inputClass} />
-            {errors.items && <span className="mt-1 block text-xs text-red-700">{errors.items.message}</span>}
-          </label>
-          <label className="block text-sm font-semibold">
-            Highlighted technologies (one per line, matching the list above)
-            <textarea {...register("core_skills")} rows={4} className={inputClass} />
-            {errors.core_skills && <span className="mt-1 block text-xs text-red-700">{errors.core_skills.message}</span>}
-          </label>
-          <label className="block text-sm font-semibold">
-            Display order (smaller values first)
-            <input type="number" step={1} {...register("display_order", { valueAsNumber: true })} className={inputClass} />
-            {errors.display_order && <span className="mt-1 block text-xs text-red-700">{errors.display_order.message}</span>}
-          </label>
-          <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" {...register("published")} /> Published</label>
-          <div className="flex gap-3">
-            <button type="submit" className="bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-moss">{busy ? "Saving..." : editingId ? "Save changes" : "Create group"}</button>
-            {editingId && <button type="button" onClick={() => edit(null)} className="border border-[var(--line)] px-5 py-3 text-sm font-bold">Cancel / New group</button>}
-          </div>
-        </fieldset>
-      </form>
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="skill-group-dialog-title"
+        onCancel={(event) => { event.preventDefault(); closeDialog(); }}
+        className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-3xl overflow-y-auto border border-[var(--line)] bg-white p-0 text-ink shadow-2xl backdrop:bg-black/50"
+      >
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--line)] px-5 py-4 sm:px-6">
+          <h2 id="skill-group-dialog-title" className="text-2xl font-bold">{editingId ? "Edit skill group" : "New skill group"}</h2>
+          <button type="button" disabled={busy} onClick={closeDialog} aria-label="Close skill group form" className="shrink-0 px-3 py-2 text-xl hover:bg-[var(--paper)] disabled:opacity-50">×</button>
+        </div>
+        <form onSubmit={handleSubmit(save)} className="p-5 sm:p-6">
+          {error && <p role="alert" className="mb-5 border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+          <fieldset disabled={busy} className="space-y-5 disabled:opacity-60">
+            <label className="block text-sm font-semibold">
+              Group title
+              <input {...register("title")} autoFocus maxLength={120} className={inputClass} />
+              {errors.title && <span className="mt-1 block text-xs text-red-700">{errors.title.message}</span>}
+            </label>
+            <label className="block text-sm font-semibold">
+              Technologies (one per line, in display order)
+              <textarea {...register("items")} rows={8} className={inputClass} />
+              {errors.items && <span className="mt-1 block text-xs text-red-700">{errors.items.message}</span>}
+            </label>
+            <label className="block text-sm font-semibold">
+              Highlighted technologies (one per line, matching the list above)
+              <textarea {...register("core_skills")} rows={4} className={inputClass} />
+              {errors.core_skills && <span className="mt-1 block text-xs text-red-700">{errors.core_skills.message}</span>}
+            </label>
+            <label className="block text-sm font-semibold">
+              Display order (smaller values first)
+              <input type="number" step={1} {...register("display_order", { valueAsNumber: true })} className={inputClass} />
+              {errors.display_order && <span className="mt-1 block text-xs text-red-700">{errors.display_order.message}</span>}
+            </label>
+            <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" {...register("published")} /> Published</label>
+            <div className="flex gap-3">
+              <button type="submit" className="bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-moss">{busy ? "Saving..." : editingId ? "Save changes" : "Create group"}</button>
+              <button type="button" onClick={closeDialog} className="border border-[var(--line)] px-5 py-3 text-sm font-bold">Cancel</button>
+            </div>
+          </fieldset>
+        </form>
+      </dialog>
     </div>
   );
 }

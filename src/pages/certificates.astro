@@ -330,7 +330,7 @@ const uniqueIssuers = issuerGroups.length;
                       class="inline-flex items-center justify-center w-[42px] h-[42px] rounded-full border border-border bg-surface text-text cursor-pointer shadow-theme-soft transition-all duration-200 select-none shrink-0 enabled:hover:bg-primary-soft enabled:hover:border-border-strong enabled:hover:text-primary enabled:hover:-translate-y-0.5 enabled:active:translate-y-0 disabled:opacity-30 disabled:cursor-not-allowed disabled:pointer-events-none"
                       data-carousel-prev
                       aria-label={`Chứng chỉ trước (${group.issuer})`}
-                      disabled
+                      disabled={group.items.length < 3}
                     >
                       <svg
                         xmlns="https://www.w3.org/2000/svg"
@@ -454,27 +454,6 @@ const uniqueIssuers = issuerGroups.length;
                     </article>
                   ))}
                 </div>
-
-                {group.items.length > 1 && (
-                  <div
-                    class="carousel-pagination flex items-center justify-center gap-2 py-1"
-                    data-carousel-pagination
-                    aria-label={`Trang chứng chỉ ${group.issuer}`}
-                  >
-                    {group.items.map((_, i) => (
-                      <button
-                        type="button"
-                        class:list={[
-                          "carousel-pagination__dot w-2.5 h-2.5 p-0 rounded-full border-0 bg-border-strong cursor-pointer transition-[width,background-color,box-shadow] duration-[240ms] ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-primary hover:opacity-80 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2",
-                          i === 0 && "is-active",
-                        ]}
-                        data-slide-index={i}
-                        aria-label={`Chuyển đến chứng chỉ ${i + 1} (${group.issuer})`}
-                        aria-current={i === 0 ? "true" : "false"}
-                      />
-                    ))}
-                  </div>
-                )}
               </div>
             </section>
           ))
@@ -489,7 +468,7 @@ const uniqueIssuers = issuerGroups.length;
   </main>
 
   <dialog
-    class="certificate-lightbox w-[min(94vw,1200px)] max-[680px]:w-[min(96vw,100%)] max-w-none max-h-[92vh] max-[680px]:max-h-[94vh] p-0 overflow-hidden text-text bg-background-soft border border-border-strong rounded-[18px] max-[680px]:rounded-[14px] shadow-[0_30px_100px_rgba(0,0,0,0.5)]"
+    class="certificate-lightbox fixed inset-0 m-auto w-[min(94vw,1200px)] max-[680px]:w-[min(96vw,100%)] max-w-none max-h-[92vh] max-[680px]:max-h-[94vh] p-0 overflow-hidden text-text bg-background-soft border border-border-strong rounded-[18px] max-[680px]:rounded-[14px] shadow-[0_30px_100px_rgba(0,0,0,0.5)]"
     data-certificate-dialog
   >
     <div class="flex items-center justify-between gap-5 max-[680px]:gap-3.5 max-[480px]:gap-3 min-h-[60px] max-[680px]:min-h-[54px] py-2.5 pr-3.5 pl-[22px] max-[680px]:py-2.5 max-[680px]:pr-3 max-[680px]:pl-4 border-b border-border">
@@ -615,14 +594,13 @@ const uniqueIssuers = issuerGroups.length;
       const totalLabel = section?.querySelector<HTMLElement>(
         "[data-carousel-total]",
       );
-      const paginationDots = container.querySelectorAll<HTMLButtonElement>(
-        ".carousel-pagination__dot",
-      );
       const slides = container.querySelectorAll<HTMLElement>(
         "[data-carousel-slide]",
       );
 
       if (!track || slides.length === 0) return;
+
+      const isCircular = slides.length >= 3;
 
       if (totalLabel) {
         totalLabel.textContent = String(slides.length).padStart(2, "0");
@@ -636,32 +614,35 @@ const uniqueIssuers = issuerGroups.length;
         return firstSlide.getBoundingClientRect().width + gap;
       };
 
+      const getActiveIndex = () => {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll > 0 && track.scrollLeft >= maxScroll - 4) {
+          return slides.length - 1;
+        }
+        return Math.max(
+          0,
+          Math.min(slides.length - 1, Math.round(track.scrollLeft / getSlideWidth())),
+        );
+      };
+
       const updateUI = () => {
-        const slideWidth = getSlideWidth();
         const maxScroll = track.scrollWidth - track.clientWidth;
         const currentScroll = track.scrollLeft;
 
-        let activeIndex = Math.round(currentScroll / slideWidth);
-        activeIndex = Math.max(0, Math.min(slides.length - 1, activeIndex));
+        const activeIndex = getActiveIndex();
 
         if (currentLabel) {
           currentLabel.textContent = String(activeIndex + 1).padStart(2, "0");
         }
 
         if (prevBtn) {
-          prevBtn.disabled = currentScroll <= 4;
+          prevBtn.disabled = !isCircular && currentScroll <= 4;
         }
 
         if (nextBtn) {
           nextBtn.disabled =
-            currentScroll >= maxScroll - 4 || slides.length <= 1;
+            !isCircular && (currentScroll >= maxScroll - 4 || slides.length <= 1);
         }
-
-        paginationDots.forEach((dot, index) => {
-          const isActive = index === activeIndex;
-          dot.classList.toggle("is-active", isActive);
-          dot.setAttribute("aria-current", isActive ? "true" : "false");
-        });
       };
 
       const scrollToSlide = (index: number) => {
@@ -676,28 +657,16 @@ const uniqueIssuers = issuerGroups.length;
         });
       };
 
-      prevBtn?.addEventListener("click", () => {
-        const slideWidth = getSlideWidth();
-        track.scrollBy({
-          left: -slideWidth,
-          behavior: "smooth",
-        });
-      });
+      const moveSlide = (direction: number) => {
+        const nextIndex = getActiveIndex() + direction;
+        const targetIndex = isCircular
+          ? (nextIndex + slides.length) % slides.length
+          : Math.max(0, Math.min(slides.length - 1, nextIndex));
+        scrollToSlide(targetIndex);
+      };
 
-      nextBtn?.addEventListener("click", () => {
-        const slideWidth = getSlideWidth();
-        track.scrollBy({
-          left: slideWidth,
-          behavior: "smooth",
-        });
-      });
-
-      paginationDots.forEach((dot) => {
-        dot.addEventListener("click", () => {
-          const index = Number.parseInt(dot.dataset.slideIndex ?? "0", 10);
-          scrollToSlide(index);
-        });
-      });
+      prevBtn?.addEventListener("click", () => moveSlide(-1));
+      nextBtn?.addEventListener("click", () => moveSlide(1));
 
       // Keyboard navigation
       track.addEventListener("keydown", (e) => {

@@ -711,8 +711,7 @@
   max-width: 100%;
 }
 
-.issuer-section[data-single-item="true"] .carousel-controls,
-.issuer-section[data-single-item="true"] .carousel-pagination {
+.issuer-section[data-single-item="true"] .carousel-controls {
   display: none;
 }
 
@@ -720,12 +719,6 @@
   cursor: grabbing;
   user-select: none;
   scroll-snap-type: none;
-}
-
-.carousel-pagination__dot.is-active {
-  width: 28px;
-  background: var(--primary);
-  box-shadow: 0 0 10px var(--primary-soft);
 }
 
 @keyframes mascot3DFloat {
