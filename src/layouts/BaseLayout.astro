@@ -19,6 +19,14 @@ const goatcounterBaseUrl =
   import.meta.env.PUBLIC_GOATCOUNTER_URL ?? "https://datpham.goatcounter.com";
 const goatcounterEndpoint =
   import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT ?? `${goatcounterBaseUrl}/count`;
+const analyticsSiteKey = import.meta.env.PUBLIC_ANALYTICS_SITE_KEY;
+const analyticsOrigin = (() => {
+  try {
+    const url = new URL(import.meta.env.PUBLIC_ANALYTICS_HOST);
+    return url.protocol === "https:" || (url.protocol === "http:" && url.hostname === "localhost") ? url.origin : null;
+  } catch { return null; }
+})();
+const analyticsEnabled = Boolean(analyticsOrigin && analyticsSiteKey);
 const supabaseOrigin = (() => {
   const url = getPublicSupabaseConfig()?.url;
   if (!url) return null;
@@ -35,7 +43,7 @@ const supabaseOrigin = (() => {
   <head>
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://datpham.goatcounter.com https://gc.zgo.at; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+      content={`default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at ${analyticsOrigin ?? ""}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://datpham.goatcounter.com https://gc.zgo.at ${analyticsOrigin ?? ""}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`}
     />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta
@@ -133,10 +141,10 @@ const supabaseOrigin = (() => {
   <body>
     <slot />
 
-    <script
+    {analyticsEnabled ? <script is:inline defer src={`${analyticsOrigin}/tracker.js`} data-site-id={analyticsSiteKey}></script> : <script
       data-goatcounter={goatcounterEndpoint}
       async
       referrerpolicy="strict-origin-when-cross-origin"
-      src="https://gc.zgo.at/count.js"></script>
+      src="https://gc.zgo.at/count.js"></script>}
   </body>
 </html>
