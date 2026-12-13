@@ -1,9 +1,9 @@
 # Self-hosted analytics
 
-Astro tiếp tục dùng GoatCounter khi chưa cấu hình cả hai biến `PUBLIC_ANALYTICS_*`.
-Khi có đủ hai biến, tracker mới thay thế script GoatCounter. Mở **Analytics**
-(`/analytics`) trong CMS để xem dữ liệu mới; Traffic trong Dashboard cũ vẫn
-hiển thị số liệu GoatCounter. Trang Analytics yêu cầu tài khoản admin/editor.
+Astro chỉ tải tracker khi cấu hình đủ `PUBLIC_ANALYTICS_HOST` và
+`PUBLIC_ANALYTICS_SITE_KEY`; thiếu cấu hình thì không ghi analytics.
+Mở **Analytics** (`/analytics`) trong CMS để xem dữ liệu. Trang Analytics yêu cầu
+tài khoản admin/editor; mục Traffic trong Dashboard dẫn đến trang này.
 
 ## Thiết lập thử nghiệm
 
@@ -74,5 +74,4 @@ pageview để tránh thống kê thiếu chính xác. Chọn khoảng ngắn h�
 Chưa có tác vụ xóa dữ liệu tự động. Chủ hệ thống phải xác nhận thời hạn lưu,
 thiết lập lịch xóa và backup, chính sách consent/opt-out, privacy notice, quota
 Supabase và kiểm thử hiệu năng trước khi dùng production. Chưa đo Lighthouse,
-LCP, INP hoặc CLS. Không thay GoatCounter trên production cho đến khi các bước
-kiểm thử và vận hành này đã hoàn tất.
+LCP, INP hoặc CLS. Cần hoàn tất các bước kiểm thử và vận hành trước production.

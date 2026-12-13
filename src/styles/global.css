@@ -655,6 +655,12 @@
   background-color: var(--primary);
 }
 
+/* Keep both states on transform: Tailwind v4 translate utilities use the
+   independent translate property, which transform cannot reset. */
+.mobile-menu {
+  transform: translateY(-100%);
+}
+
 .mobile-menu.is-open {
   opacity: 1;
   visibility: visible;

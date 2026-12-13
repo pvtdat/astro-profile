@@ -15,10 +15,6 @@ const canonicalURL = new URL(
   Astro.site ?? Astro.url.origin,
 );
 const faviconPath = `${import.meta.env.BASE_URL}icons8-goat-outline-16.png`;
-const goatcounterBaseUrl =
-  import.meta.env.PUBLIC_GOATCOUNTER_URL ?? "https://datpham.goatcounter.com";
-const goatcounterEndpoint =
-  import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT ?? `${goatcounterBaseUrl}/count`;
 const analyticsSiteKey = import.meta.env.PUBLIC_ANALYTICS_SITE_KEY;
 const analyticsOrigin = (() => {
   try {
@@ -43,7 +39,7 @@ const supabaseOrigin = (() => {
   <head>
     <meta
       http-equiv="Content-Security-Policy"
-      content={`default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at ${analyticsOrigin ?? ""}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://datpham.goatcounter.com https://gc.zgo.at ${analyticsOrigin ?? ""}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`}
+      content={`default-src 'self'; script-src 'self' 'unsafe-inline' ${analyticsOrigin ?? ""}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' ${analyticsOrigin ?? ""}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`}
     />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta
@@ -141,10 +137,6 @@ const supabaseOrigin = (() => {
   <body>
     <slot />
 
-    {analyticsEnabled ? <script is:inline defer src={`${analyticsOrigin}/tracker.js`} data-site-id={analyticsSiteKey}></script> : <script
-      data-goatcounter={goatcounterEndpoint}
-      async
-      referrerpolicy="strict-origin-when-cross-origin"
-      src="https://gc.zgo.at/count.js"></script>}
+    {analyticsEnabled && <script is:inline defer src={`${analyticsOrigin}/tracker.js`} data-site-id={analyticsSiteKey}></script>}
   </body>
 </html>

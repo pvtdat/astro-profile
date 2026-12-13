@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { loadVisitStats } from "@/lib/goatcounter";
 import { PlusIcon } from "@/components/icon";
 
 export default async function DashboardPage() {
@@ -9,12 +8,10 @@ export default async function DashboardPage() {
     { data: certifications, error: certError },
     { data: projects, error: projectError },
     { data: experiences, error: experienceError },
-    visitStats,
   ] = await Promise.all([
     supabase.from("certifications").select("published, featured"),
     supabase.from("projects").select("published, featured"),
     supabase.from("experiences").select("published, kind"),
-    loadVisitStats(),
   ]);
 
   const totalCerts = certifications?.length ?? 0;
@@ -91,24 +88,11 @@ export default async function DashboardPage() {
 
       <div>
         <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
-          Traffic (GoatCounter)
+          Traffic
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {visitStats.map((stat) => (
-            <div
-              key={stat.path}
-              className="border border-[var(--line)] bg-white p-6"
-            >
-              <p className="display text-4xl text-moss">{stat.count}</p>
-              <p className="mt-4 text-sm font-semibold text-slate-600">
-                {stat.label}
-              </p>
-              <p className="mt-1 truncate text-xs text-slate-400">
-                {stat.path}
-              </p>
-            </div>
-          ))}
-        </div>
+        <Link href="/analytics" className="inline-block border border-ink bg-white px-4 py-3 text-sm font-bold text-ink hover:border-moss hover:text-moss">
+          View website analytics
+        </Link>
       </div>
 
       <div>
