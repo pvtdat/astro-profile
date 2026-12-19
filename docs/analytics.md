@@ -1,5 +1,10 @@
 # Self-hosted analytics
 
+To enable **Delete** in Analytics → Manage sites, apply
+`supabase/migrations/010_analytics_site_delete.sql` after migration 009. The CMS
+asks for confirmation and only deletes a site with no analytics records. If a
+site has traffic, use **Disable** to stop recording while keeping its history.
+
 Astro chỉ tải tracker khi cấu hình đủ `PUBLIC_ANALYTICS_HOST` và
 `PUBLIC_ANALYTICS_SITE_KEY`; thiếu cấu hình thì không ghi analytics.
 Mở **Analytics** (`/analytics`) trong CMS để xem dữ liệu. Trang Analytics yêu cầu
