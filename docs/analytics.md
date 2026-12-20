@@ -1,7 +1,8 @@
 # Self-hosted analytics
 
-Astro chỉ tải tracker khi cấu hình đủ `PUBLIC_ANALYTICS_HOST` và
-`PUBLIC_ANALYTICS_SITE_KEY`; thiếu cấu hình thì không ghi analytics.
+Astro tải tracker từ `https://admin.pvtdat.io.vn` bằng public site key của
+portfolio trong `src/layouts/BaseLayout.astro`. Sau khi đổi key hoặc host,
+deploy lại Astro để áp dụng thay đổi.
 Mở **Analytics** (`/analytics`) trong CMS để xem dữ liệu. Trang Analytics yêu cầu
 tài khoản admin/editor; mục Traffic trong Dashboard dẫn đến trang này.
 
@@ -28,11 +29,10 @@ tài khoản admin/editor; mục Traffic trong Dashboard dẫn đến trang này
    domain = 'example.com';` (đổi `false` thành `true` để bật lại). Local có
    thể đăng ký `localhost` riêng; origin kiểm tra hostname, không phân biệt port.
 4. Chạy Admin bằng `npm run dev:admin` (cổng 3001), và Astro bằng `npm run dev`
-   với Node theo `.nvmrc`. Cấu hình Astro `PUBLIC_ANALYTICS_HOST` là origin của
-   Admin, ví dụ `http://localhost:3001`, và `PUBLIC_ANALYTICS_SITE_KEY` là key
-   vừa tạo. Khởi động lại Astro. Khi triển khai, đặt hai biến Astro trong môi
-   trường frontend và đặt các biến server trong môi trường Admin, rồi deploy cả
-   hai ứng dụng. Không đưa service-role key vào Astro hay client bundle.
+   với Node theo `.nvmrc`. Portfolio đã gắn tracker với Admin production và
+   public site key trong `BaseLayout.astro`; nếu dùng site khác, cập nhật hai
+   giá trị này rồi deploy Astro. Đặt các biến server trong môi trường Admin.
+   Không đưa service-role key vào Astro hay client bundle.
 
 Snippet tương đương, thay placeholder bằng giá trị thực:
 

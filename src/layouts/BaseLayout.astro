@@ -15,14 +15,8 @@ const canonicalURL = new URL(
   Astro.site ?? Astro.url.origin,
 );
 const faviconPath = `${import.meta.env.BASE_URL}icons8-goat-outline-16.png`;
-const analyticsSiteKey = import.meta.env.PUBLIC_ANALYTICS_SITE_KEY;
-const analyticsOrigin = (() => {
-  try {
-    const url = new URL(import.meta.env.PUBLIC_ANALYTICS_HOST);
-    return url.protocol === "https:" || (url.protocol === "http:" && url.hostname === "localhost") ? url.origin : null;
-  } catch { return null; }
-})();
-const analyticsEnabled = Boolean(analyticsOrigin && analyticsSiteKey);
+const analyticsSiteKey = "fb59f95ea179383e487684a0c3d8ee4029e94c3ebfd0da75";
+const analyticsOrigin = "https://admin.pvtdat.io.vn";
 const supabaseOrigin = (() => {
   const url = getPublicSupabaseConfig()?.url;
   if (!url) return null;
@@ -137,6 +131,6 @@ const supabaseOrigin = (() => {
   <body>
     <slot />
 
-    {analyticsEnabled && <script is:inline defer src={`${analyticsOrigin}/tracker.js`} data-site-id={analyticsSiteKey}></script>}
+    <script is:inline defer src={`${analyticsOrigin}/tracker.js`} data-site-id={analyticsSiteKey}></script>
   </body>
 </html>

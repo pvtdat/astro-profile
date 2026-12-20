@@ -1,5 +1,5 @@
 import { analyticsAdmin } from "@/lib/analytics/admin";
-import { createSite, setSiteEnabled } from "./actions";
+import { createSite, setSiteEnabled, updateSiteDomain } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -78,7 +78,14 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       <p className="text-xs leading-relaxed text-slate-500">Visitors are distinct first-party identifiers, not a count of people. Sessions start after 30 minutes without a pageview in a tab. Pages/session divides pageviews in the selected period by sessions started in that period. Active sessions had a pageview in the last five minutes. Basic bot filtering applies.</p>
     </>}
     <section className="space-y-4 border border-[var(--line)] bg-white p-5"><h2 className="text-lg font-bold">Manage sites</h2>
-      {sites.map((s) => <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4"><div className="min-w-0"><p className="font-semibold">{s.name} · {s.domain} <span className="text-xs text-slate-500">{s.enabled ? "Enabled" : "Disabled"}</span></p><p className="mt-1 break-all text-xs text-slate-500">Public site key: {s.site_key}</p></div><form action={setSiteEnabled}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="enabled" value={String(!s.enabled)} /><button className="border border-ink px-3 py-2 text-xs font-bold">{s.enabled ? "Disable" : "Enable"}</button></form></div>)}
+      {sites.map((s) => <div key={s.id} className="flex flex-wrap items-end justify-between gap-4 border-t border-slate-100 pt-4">
+        <div className="min-w-0"><p className="font-semibold">{s.name} · {s.domain} <span className="text-xs text-slate-500">{s.enabled ? "Enabled" : "Disabled"}</span></p><p className="mt-1 break-all text-xs text-slate-500">Public site key: {s.site_key}</p></div>
+        <div className="flex flex-wrap items-end gap-3">
+          <form action={updateSiteDomain} className="flex flex-wrap items-end gap-2"><input type="hidden" name="id" value={s.id} /><label className="grid gap-1 text-xs font-bold">Hostname<input name="domain" type="text" required maxLength={253} defaultValue={s.domain} className={field} /></label><button className="border border-ink px-3 py-2 text-xs font-bold">Save hostname</button></form>
+          <form action={setSiteEnabled}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="enabled" value={String(!s.enabled)} /><button className="border border-ink px-3 py-2 text-xs font-bold">{s.enabled ? "Disable" : "Enable"}</button></form>
+        </div>
+      </div>)}
+      <p className="text-xs text-slate-500">Changing a hostname keeps this site's key and historical data. New pageviews are accepted only from the new hostname.</p>
       <form action={createSite} className="flex flex-wrap items-end gap-3 border-t border-slate-100 pt-4"><label className="grid gap-1 text-xs font-bold">Site name<input name="name" required maxLength={100} className={field} /></label><label className="grid gap-1 text-xs font-bold">Hostname<input name="domain" required placeholder="example.com" className={field} /></label><button className="bg-ink px-4 py-2 text-sm font-bold text-white">Create site</button></form>
     </section>
   </section>;

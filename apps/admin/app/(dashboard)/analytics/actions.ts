@@ -13,6 +13,18 @@ export async function createSite(form: FormData) {
   revalidatePath("/analytics");
 }
 
+export async function updateSiteDomain(form: FormData) {
+  const db = await analyticsAdmin();
+  const id = String(form.get("id") || "");
+  const domain = String(form.get("domain") || "").trim().toLowerCase();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) || domain.length > 253 || !/^(localhost|(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})$/.test(domain)) {
+    throw new Error("Enter a valid hostname without https:// or a path.");
+  }
+  const { data, error } = await db.from("analytics_sites").update({ domain }).eq("id", id).select("id").single();
+  if (error || !data) throw new Error("Could not update hostname. Check whether it is already used by another site.");
+  revalidatePath("/analytics");
+}
+
 export async function setSiteEnabled(form: FormData) {
   const db = await analyticsAdmin();
   const id = String(form.get("id") || "");
