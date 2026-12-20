@@ -3,6 +3,11 @@
 Astro tải tracker từ `https://admin.pvtdat.io.vn` bằng public site key của
 portfolio trong `src/layouts/BaseLayout.astro`. Sau khi đổi key hoặc host,
 deploy lại Astro để áp dụng thay đổi.
+
+To enable **Delete** in Analytics → Manage sites, apply
+`supabase/migrations/010_analytics_site_delete.sql` after migration 009. The CMS
+asks for confirmation and only deletes a site with no analytics records. If a
+site has traffic, use **Disable** to stop recording while keeping its history.
 Mở **Analytics** (`/analytics`) trong CMS để xem dữ liệu. Trang Analytics yêu cầu
 tài khoản admin/editor; mục Traffic trong Dashboard dẫn đến trang này.
 
