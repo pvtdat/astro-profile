@@ -46,3 +46,22 @@ test('tracker sends one asynchronous pageview without query or full referrer', (
   runInNewContext(tracker, context);
   assert.equal(sent.length, 1);
 });
+
+test('portfolio tracker sends events through the first-party proxy', () => {
+  const sent = [];
+  const context = {
+    window: { crypto: webcrypto }, crypto: webcrypto, URL, Uint8Array,
+    document: { currentScript: { dataset: { siteId: valid.siteId }, src: 'https://profile.example/tracker.js' }, title: 'Page', referrer: '' },
+    location: { pathname: '/page' }, navigator: { userAgent: 'Example browser' },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    sessionStorage: { getItem: () => null, setItem: () => {} },
+    fetch: (url, options) => { sent.push({ url, options }); return Promise.resolve(); },
+  };
+  const tracker = readFileSync(new URL('../public/tracker.js', import.meta.url), 'utf8');
+  runInNewContext(tracker, context);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].url, '/api/track');
+  assert.equal(sent[0].options.method, 'POST');
+  assert.equal(sent[0].options.headers['Content-Type'], 'text/plain');
+  assert.ok(validatePayload(JSON.parse(sent[0].options.body)));
+});

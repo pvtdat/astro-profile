@@ -1,8 +1,10 @@
 # Self-hosted analytics
 
-Astro tải tracker từ `https://admin.pvtdat.io.vn` bằng public site key của
-portfolio trong `src/layouts/BaseLayout.astro`. Sau khi đổi key hoặc host,
-deploy lại Astro để áp dụng thay đổi.
+Astro tải `/tracker.js` từ chính domain profile bằng public site key trong
+`src/layouts/BaseLayout.astro`. Tracker gửi sự kiện đến `/api/track`; route Astro
+chuyển request đến API của Admin. Có thể đặt `ANALYTICS_API_URL` trên server
+Astro để đổi URL đích; mặc định là endpoint Admin production. Khi đổi site key
+hoặc URL API, deploy lại profile để áp dụng thay đổi.
 
 To enable **Delete** in Analytics → Manage sites, apply
 `supabase/migrations/010_analytics_site_delete.sql` after migration 009. The CMS
@@ -34,15 +36,15 @@ tài khoản admin/editor; mục Traffic trong Dashboard dẫn đến trang này
    domain = 'example.com';` (đổi `false` thành `true` để bật lại). Local có
    thể đăng ký `localhost` riêng; origin kiểm tra hostname, không phân biệt port.
 4. Chạy Admin bằng `npm run dev:admin` (cổng 3001), và Astro bằng `npm run dev`
-   với Node theo `.nvmrc`. Portfolio đã gắn tracker với Admin production và
-   public site key trong `BaseLayout.astro`; nếu dùng site khác, cập nhật hai
-   giá trị này rồi deploy Astro. Đặt các biến server trong môi trường Admin.
+   với Node theo `.nvmrc`. Portfolio đã gắn tracker và public site key trong
+   `BaseLayout.astro`; nếu dùng site khác, cập nhật site key và
+   `ANALYTICS_API_URL`, rồi deploy Astro. Đặt các biến server trong môi trường Admin.
    Không đưa service-role key vào Astro hay client bundle.
 
 Snippet tương đương, thay placeholder bằng giá trị thực:
 
 ```html
-<script defer src="https://ANALYTICS_HOST/tracker.js" data-site-id="PUBLIC_SITE_KEY"></script>
+<script defer src="/tracker.js" data-site-id="PUBLIC_SITE_KEY"></script>
 ```
 
 Kiểm tra một hard load và reload tạo hai bản ghi; gửi lại cùng event ID chỉ tạo

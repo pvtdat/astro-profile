@@ -16,7 +16,6 @@ const canonicalURL = new URL(
 );
 const faviconPath = `${import.meta.env.BASE_URL}icons8-goat-outline-16.png`;
 const analyticsSiteKey = "fb59f95ea179383e487684a0c3d8ee4029e94c3ebfd0da75";
-const analyticsOrigin = "https://admin.pvtdat.io.vn";
 const supabaseOrigin = (() => {
   const url = getPublicSupabaseConfig()?.url;
   if (!url) return null;
@@ -33,7 +32,7 @@ const supabaseOrigin = (() => {
   <head>
     <meta
       http-equiv="Content-Security-Policy"
-      content={`default-src 'self'; script-src 'self' 'unsafe-inline' ${analyticsOrigin ?? ""}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' ${analyticsOrigin ?? ""}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`}
+      content={`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`}
     />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta
@@ -131,6 +130,6 @@ const supabaseOrigin = (() => {
   <body>
     <slot />
 
-    <script is:inline defer src={`${analyticsOrigin}/tracker.js`} data-site-id={analyticsSiteKey}></script>
+    <script is:inline defer src="/tracker.js" data-site-id={analyticsSiteKey}></script>
   </body>
 </html>
