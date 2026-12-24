@@ -734,6 +734,24 @@ const uniqueIssuers = issuerGroups.length;
 
       // Initial update
       updateUI();
+
+      if (slides.length > 2) {
+        window.setInterval(() => {
+          if (
+            document.hidden ||
+            section?.classList.contains("is-hidden") ||
+            section?.matches(":hover") ||
+            section?.contains(document.activeElement) ||
+            dialog?.open ||
+            isMouseDown ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            return;
+          }
+
+          moveSlide(1);
+        }, 2000);
+      }
     });
 
     // Filter tabs: Show/hide issuer sections dynamically without jumping/scrolling

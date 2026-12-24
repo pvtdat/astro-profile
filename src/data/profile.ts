@@ -17,7 +17,7 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Dat Pham",
-  position: "Data Scientist & Software Engineer",
+  position: "Software & AI Engineer",
   greeting: "Xin chào, tôi là",
   summary:
     "Chuyên sâu về AI RnD (Học máy, Học sâu, Thị giác máy tính), Phát triển Web & Hệ thống vận hành nội bộ (Backoffice).",
