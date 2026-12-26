@@ -68,6 +68,10 @@ export type ExperienceInput = Omit<
 
 export type PortfolioHero = {
   id: string;
+  name: string;
+  job_title: string;
+  current_focus_title: string;
+  current_focus_description: string;
   avatar_url: string | null;
   experience_value: string;
   primary_fields_value: string;

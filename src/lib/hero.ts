@@ -1,6 +1,10 @@
 import { fetchSupabaseRest, getPublicSupabaseConfig } from "./supabase/public-client";
 
 export type HeroContent = {
+  name: string;
+  job_title: string;
+  current_focus_title: string;
+  current_focus_description: string;
   avatar_url: string | null;
   experience_value: string;
   primary_fields_value: string;
@@ -12,7 +16,7 @@ export async function loadHero(): Promise<HeroContent | null> {
 
   try {
     const query = new URLSearchParams({
-      select: "avatar_url,experience_value,primary_fields_value,keywords",
+      select: "name,job_title,current_focus_title,current_focus_description,avatar_url,experience_value,primary_fields_value,keywords",
       id: "eq.main",
       limit: "1",
     });

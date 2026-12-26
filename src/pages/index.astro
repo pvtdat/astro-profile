@@ -11,6 +11,9 @@ import Footer from "../components/Footer.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
 import MascotWidget from "../components/MascotWidget.astro";
 import { profile } from "../data/profile";
+import { loadHero } from "../lib/hero";
+
+const hero = await loadHero();
 
 Astro.response.headers.set(
   "Cache-Control",
@@ -19,13 +22,13 @@ Astro.response.headers.set(
 ---
 
 <BaseLayout
-  title={`${profile.name} | ${profile.position}`}
+  title={`${hero?.name ?? profile.name} | ${hero?.job_title ?? profile.position}`}
   description={profile.summary}
 >
   <Header />
 
   <main>
-    <Hero />
+    <Hero hero={hero} />
     <About />
     <Skills />
     <Experience />

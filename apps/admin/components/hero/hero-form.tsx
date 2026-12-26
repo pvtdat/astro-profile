@@ -9,6 +9,10 @@ import { heroSchema, type HeroFormValues } from "@/lib/validations/hero";
 import type { PortfolioHero, PortfolioHeroInput } from "@/types/database";
 
 const emptyValues: HeroFormValues = {
+  name: "Dat Pham",
+  job_title: "Software & AI Engineer",
+  current_focus_title: "AI RnD & Product Engineering",
+  current_focus_description: "Mình vừa nghiên cứu, huấn luyện mô hình AI, vừa trực tiếp lập trình phần mềm để đưa mô hình vào vận hành thực tế thay vì chỉ dừng lại ở bước thử nghiệm.",
   avatar_url: "",
   experience_value: "",
   primary_fields_value: "",
@@ -17,6 +21,10 @@ const emptyValues: HeroFormValues = {
 
 function formValues(hero: PortfolioHero | null): HeroFormValues {
   return hero ? {
+    name: hero.name,
+    job_title: hero.job_title,
+    current_focus_title: hero.current_focus_title,
+    current_focus_description: hero.current_focus_description,
     avatar_url: hero.avatar_url ?? "",
     experience_value: hero.experience_value,
     primary_fields_value: hero.primary_fields_value,
@@ -78,6 +86,10 @@ export function HeroForm({ hero: initialHero }: { hero: PortfolioHero | null }) 
 
       const payload: PortfolioHeroInput = {
         id: "main",
+        name: values.name,
+        job_title: values.job_title,
+        current_focus_title: values.current_focus_title,
+        current_focus_description: values.current_focus_description,
         avatar_url: avatar,
         experience_value: values.experience_value,
         primary_fields_value: values.primary_fields_value,
@@ -102,7 +114,7 @@ export function HeroForm({ hero: initialHero }: { hero: PortfolioHero | null }) 
   }
 
   async function remove() {
-    if (!window.confirm("Delete the avatar, statistics, and keywords from the portfolio Hero?")) return;
+    if (!window.confirm("Delete all portfolio Hero content, including the name, job title, current focus, avatar, statistics, and keywords?")) return;
     setBusy(true);
     setError(null);
     setMessage(null);
@@ -130,6 +142,30 @@ export function HeroForm({ hero: initialHero }: { hero: PortfolioHero | null }) 
       {message && <p role="status" className="border border-[var(--line)] bg-white p-3 text-sm">{message}</p>}
       {!hero && <p className="text-sm text-slate-600">No Hero content yet. Fill in the fields to create it.</p>}
       <fieldset disabled={busy} className="space-y-6 disabled:opacity-60">
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className="block text-sm font-semibold">
+            Name
+            <input {...register("name")} maxLength={100} className={inputClass} />
+            {errors.name && <span className="mt-1 block text-xs text-red-700">{errors.name.message}</span>}
+          </label>
+          <label className="block text-sm font-semibold">
+            Job title
+            <input {...register("job_title")} maxLength={120} className={inputClass} />
+            {errors.job_title && <span className="mt-1 block text-xs text-red-700">{errors.job_title.message}</span>}
+          </label>
+        </div>
+        <div className="space-y-5">
+          <label className="block text-sm font-semibold">
+            Current focus title (Định hướng hiện tại)
+            <input {...register("current_focus_title")} maxLength={160} className={inputClass} />
+            {errors.current_focus_title && <span className="mt-1 block text-xs text-red-700">{errors.current_focus_title.message}</span>}
+          </label>
+          <label className="block text-sm font-semibold">
+            Current focus description
+            <textarea {...register("current_focus_description")} maxLength={1000} rows={4} className={inputClass} />
+            {errors.current_focus_description && <span className="mt-1 block text-xs text-red-700">{errors.current_focus_description.message}</span>}
+          </label>
+        </div>
         <label className="block text-sm font-semibold">
           Avatar URL / asset path
           <input {...register("avatar_url")} className={inputClass} />

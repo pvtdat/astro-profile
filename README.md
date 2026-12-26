@@ -47,8 +47,8 @@ Chạy kiểm thử xử lý request bằng `npm run test:supabase`.
 
 ## Nội dung cần chỉnh sửa
 
-- `src/data/profile.ts`: thông tin cá nhân, email, CV và mạng xã hội.
-- Avatar, chỉ số kinh nghiệm/lĩnh vực và từ khóa Hero: quản lý tại `/hero` trong Admin CMS sau khi chạy `supabase/migrations/007_portfolio_hero.sql`. Xem `apps/admin/README.md`.
+- `src/data/profile.ts`: thông tin cá nhân mặc định, email, CV và mạng xã hội.
+- Tên, chức danh, tiêu đề/mô tả “Định hướng hiện tại”, avatar, chỉ số kinh nghiệm/lĩnh vực và từ khóa Hero: quản lý tại `/hero` trong Admin CMS sau khi chạy migrations `007` và `011`. Xem `apps/admin/README.md`.
 - Nhóm công nghệ/kỹ năng: quản lý tại `/skills` trong Admin CMS sau khi chạy `supabase/migrations/008_skill_groups.sql`.
 - `src/data/experience.ts`: kinh nghiệm làm việc.
 - `src/data/projects.ts`: các dự án.

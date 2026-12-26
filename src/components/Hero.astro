@@ -1,14 +1,20 @@
 ---
 import { profile } from "../data/profile";
-import { loadHero } from "../lib/hero";
+import type { HeroContent } from "../lib/hero";
 import { resolveAssetPath } from "../lib/asset-path";
 
+interface Props {
+  hero: HeroContent | null;
+}
+
 const base = import.meta.env.BASE_URL;
-const hero = await loadHero();
+const { hero } = Astro.props;
+const name = hero?.name ?? profile.name;
+const jobTitle = hero?.job_title ?? profile.position;
 const avatarPath = hero?.avatar_url ? resolveAssetPath(base, hero.avatar_url) : null;
 const cvPath = profile.cvPath ? `${base}${profile.cvPath}` : undefined;
 
-const heroHighlights = hero?.keywords ?? [];
+const heroHighlights: string[] = hero?.keywords ?? [];
 
 const heroStats = hero ? [
   { value: hero.experience_value, label: "năm kinh nghiệm" },
@@ -24,9 +30,9 @@ const heroStats = hero ? [
     <p class="eyebrow mb-0">{profile.greeting}</p>
 
     <div class="grid gap-2.5">
-      <h1 class="mb-0">{profile.name}</h1>
+      <h1 class="mb-0">{name}</h1>
       <p class="max-w-[26ch] mb-0 text-accent text-[clamp(1.2rem,2vw,1.7rem)] font-extrabold tracking-[-0.03em]">
-        {profile.position}
+        {jobTitle}
       </p>
     </div>
 
@@ -68,7 +74,7 @@ const heroStats = hero ? [
       {avatarPath && <img
         class="w-full aspect-square object-cover rounded-[24px] shadow-[0_24px_60px_rgb(0_0_0_/_26%)]"
         src={avatarPath}
-        alt={`Ảnh đại diện của ${profile.name}`}
+        alt={`Ảnh đại diện của ${name}`}
         width="520"
         height="520"
         loading="eager"
@@ -81,9 +87,9 @@ const heroStats = hero ? [
           : "relative",
       ]}>
         <span class="eyebrow mb-0 text-[0.72rem]">Định hướng hiện tại</span>
-        <strong class="text-base leading-[1.4]">AI RnD & Product Engineering</strong>
+        <strong class="text-base leading-[1.4]">{hero?.current_focus_title ?? "AI RnD & Product Engineering"}</strong>
         <p class="mb-0 text-muted text-[0.92rem] leading-[1.6]">
-          Mình vừa nghiên cứu, huấn luyện mô hình AI, vừa trực tiếp lập trình phần mềm để đưa mô hình vào vận hành thực tế thay vì chỉ dừng lại ở bước thử nghiệm.
+          {hero?.current_focus_description ?? "Mình vừa nghiên cứu, huấn luyện mô hình AI, vừa trực tiếp lập trình phần mềm để đưa mô hình vào vận hành thực tế thay vì chỉ dừng lại ở bước thử nghiệm."}
         </p>
       </div>
     </div>
