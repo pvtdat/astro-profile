@@ -27,8 +27,10 @@ export type Project = {
   role: string;
   description: string[];
   technologies: string[];
+  visibility: "opensrc" | "public" | "private";
   repository_url: string | null;
   demo_url: string | null;
+  case_study_url: string | null;
   featured: boolean;
   display_order: number;
   published: boolean;

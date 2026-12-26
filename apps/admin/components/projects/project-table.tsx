@@ -89,6 +89,7 @@ export function ProjectTable({
               <tr>
                 <th className="px-5 py-4">Name</th>
                 <th className="px-5 py-4">Role</th>
+                <th className="px-5 py-4">Visibility</th>
                 <th className="px-5 py-4">Related Certificates</th>
                 <th className="px-5 py-4">Order</th>
                 <th className="px-5 py-4">Status</th>
@@ -107,6 +108,13 @@ export function ProjectTable({
                     </Link>
                   </td>
                   <td className="px-5 py-4 text-slate-600">{item.role}</td>
+                  <td className="px-5 py-4 text-slate-600">
+                    {item.visibility === "opensrc"
+                      ? "Open Source"
+                      : item.visibility === "private"
+                        ? "Private • IP"
+                        : "Public"}
+                  </td>
                   <td className="px-5 py-4">
                     {item.relatedCertifications.length === 0 ? (
                       <span className="text-xs text-slate-400">None</span>

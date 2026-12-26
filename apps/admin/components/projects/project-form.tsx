@@ -43,8 +43,10 @@ export function ProjectForm({
           role: project.role,
           description: project.description.join("\n"),
           technologies: project.technologies.join(", "),
+          visibility: project.visibility ?? "public",
           repository_url: project.repository_url ?? "",
           demo_url: project.demo_url ?? "",
+          case_study_url: project.case_study_url ?? "",
           display_order: project.display_order,
           featured: project.featured,
           published: project.published,
@@ -55,8 +57,10 @@ export function ProjectForm({
           role: "",
           description: "",
           technologies: "",
+          visibility: "public",
           repository_url: "",
           demo_url: "",
+          case_study_url: "",
           display_order: 0,
           featured: false,
           published: true,
@@ -65,6 +69,7 @@ export function ProjectForm({
   });
 
   const selectedIds = watch("certification_ids") ?? [];
+  const visibility = watch("visibility");
 
   const filteredCertifications = useMemo(() => {
     const q = certQuery.trim().toLowerCase();
@@ -101,8 +106,10 @@ export function ProjectForm({
           .split(",")
           .map((tech) => tech.trim())
           .filter(Boolean),
+        visibility: values.visibility,
         repository_url: values.repository_url || null,
         demo_url: values.demo_url || null,
+        case_study_url: values.case_study_url || null,
         display_order: values.display_order,
         featured: values.featured,
         published: values.published,
@@ -160,7 +167,7 @@ export function ProjectForm({
   const field = (
     name: keyof Omit<
       ProjectFormValues,
-      "featured" | "published" | "certification_ids"
+      "featured" | "published" | "certification_ids" | "visibility"
     >,
     label: string,
     type = "text",
@@ -210,17 +217,44 @@ export function ProjectForm({
           "ResNet Image Classifier",
         )}
         {field("role", "Role", "text", "ML Engineer")}
+        <label className="block text-sm font-semibold">
+          Visibility
+          <select
+            {...register("visibility")}
+            className="mt-2 w-full border border-[var(--line)] bg-white px-3 py-3 font-normal outline-none focus:border-moss"
+          >
+            <option value="public">Public</option>
+            <option value="opensrc">Open Source</option>
+            <option value="private">Private • IP</option>
+          </select>
+          <span className="mt-1 block text-xs font-normal text-slate-500">
+            {visibility === "private"
+              ? "Use for registered IP. Only a case study link is shown when provided."
+              : visibility === "opensrc"
+                ? "Repository and demo links appear when provided."
+                : "Only the live demo link appears when provided."}
+          </span>
+        </label>
         {field(
           "repository_url",
           "Repository URL",
           "url",
           "https://github.com/username/project",
+          "Shown on the portfolio only for Open Source projects.",
         )}
         {field(
           "demo_url",
           "Live demo URL",
           "url",
           "https://demo.example.com",
+          "Shown for Public and Open Source projects.",
+        )}
+        {field(
+          "case_study_url",
+          "Case study URL",
+          "url",
+          "https://example.com/case-study",
+          "Shown only for Private projects when provided.",
         )}
         {field("display_order", "Display order", "number", "0")}
       </div>

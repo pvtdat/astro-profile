@@ -11,8 +11,10 @@ export interface Project {
   role: string;
   description: string[];
   technologies: string[];
+  visibility?: "opensrc" | "public" | "private";
   repository?: string;
   demo?: string;
+  caseStudy?: string;
   featured?: boolean;
   displayOrder?: number;
   relatedCertificates?: RelatedCertificate[];

@@ -26,8 +26,10 @@ type SupabaseProject = {
   role: string;
   description: string[] | null;
   technologies: string[] | null;
+  visibility?: "opensrc" | "public" | "private" | null;
   repository_url: string | null;
   demo_url: string | null;
+  case_study_url?: string | null;
   featured: boolean;
   display_order: number;
   project_certifications?: SupabaseProjectCertification[] | null;
@@ -40,11 +42,15 @@ export async function loadProjects(): Promise<Project[]> {
   if (!config) return getLocalProjects();
 
   try {
-    const fetchRows = async (includeCertifications: boolean) => {
+    const fetchRows = async (includeCertifications: boolean, includeVisibility: boolean) => {
+      const columns = "id,name,role,description,technologies,repository_url,demo_url,featured,display_order";
+      const projectColumns = includeVisibility
+        ? `${columns},visibility,case_study_url`
+        : columns;
       const query = new URLSearchParams({
         select: includeCertifications
-          ? "id,name,role,description,technologies,repository_url,demo_url,featured,display_order,project_certifications(certification:certifications(id,title,issuer,credential_url,published))"
-          : "id,name,role,description,technologies,repository_url,demo_url,featured,display_order",
+          ? `${projectColumns},project_certifications(certification:certifications(id,title,issuer,credential_url,published))`
+          : projectColumns,
         published: "eq.true",
         order: "display_order.asc",
       });
@@ -53,14 +59,18 @@ export async function loadProjects(): Promise<Project[]> {
       );
     };
 
-    let data: SupabaseProject[];
-    try {
-      data = await fetchRows(true);
-    } catch (err) {
-      if ((err as { status?: number })?.status === 400) {
-        data = await fetchRows(false);
-      } else {
-        throw err;
+    let data: SupabaseProject[] | undefined;
+    for (const [includeCertifications, includeVisibility] of [
+      [true, true],
+      [false, true],
+      [true, false],
+      [false, false],
+    ]) {
+      try {
+        data = await fetchRows(includeCertifications, includeVisibility);
+        break;
+      } catch (err) {
+        if ((err as { status?: number })?.status !== 400) throw err;
       }
     }
 
@@ -88,8 +98,10 @@ export async function loadProjects(): Promise<Project[]> {
         role: project.role,
         description: project.description ?? [],
         technologies: project.technologies ?? [],
+        visibility: project.visibility ?? "public",
         repository: project.repository_url ?? undefined,
         demo: project.demo_url ?? undefined,
+        caseStudy: project.case_study_url ?? undefined,
         featured: project.featured,
         displayOrder: project.display_order,
         relatedCertificates,

@@ -1,8 +1,32 @@
 ---
 import { loadProjects } from "../lib/projects";
+import type { Project } from "../data/projects";
 
 const base = import.meta.env.BASE_URL;
 const projects = await loadProjects();
+const visibilityDetails: Record<
+  NonNullable<Project["visibility"]>,
+  { label: string; title: string; badgeClass: string; hoverClass: string }
+> = {
+  opensrc: {
+    label: "Open Source",
+    title: "Mã nguồn mở — công khai mã nguồn tham khảo",
+    badgeClass: "bg-teal-50 text-teal-700 border border-teal-200",
+    hoverClass: "hover:border-teal-300",
+  },
+  public: {
+    label: "Public",
+    title: "Dự án công khai — có thể xem hoặc dùng thử",
+    badgeClass: "bg-blue-50 text-blue-700 border border-blue-200",
+    hoverClass: "hover:border-blue-300",
+  },
+  private: {
+    label: "Private • IP",
+    title: "Đã đăng ký bản quyền sở hữu trí tuệ — mã nguồn được bảo mật",
+    badgeClass: "bg-amber-50 text-amber-700 border border-amber-200",
+    hoverClass: "hover:border-amber-300",
+  },
+};
 
 const toIssuerAnchor = (issuer: string) => {
   const slug = issuer
@@ -20,10 +44,35 @@ const toIssuerAnchor = (issuer: string) => {
 
     <div class="grid grid-cols-2 max-[1024px]:grid-cols-1 gap-6">
       {
-        projects.map((project) => (
-          <article class="surface-card surface-card-hover flex flex-col justify-between gap-[22px] min-h-full p-7 max-[680px]:p-[22px] rounded-card">
+        projects.map((project) => {
+          const visibility = project.visibility ?? "public";
+          const details = visibilityDetails[visibility];
+          return (
+          <article
+            class:list={[
+              "surface-card surface-card-hover flex flex-col justify-between gap-[22px] min-h-full p-7 max-[680px]:p-[22px] rounded-card",
+              details.hoverClass,
+            ]}
+          >
             <div>
-              <h3 class="mb-3 leading-[1.35]">{project.name}</h3>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <h3 class="min-w-0 break-words leading-[1.35]">{project.name}</h3>
+                <span
+                  class:list={[
+                    "inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium",
+                    details.badgeClass,
+                  ]}
+                  title={details.title}
+                >
+                  {visibility === "private" && (
+                    <svg aria-hidden="true" class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  )}
+                  {details.label}
+                </span>
+              </div>
               <p class="mb-4 text-accent font-bold">{project.role}</p>
               {project.description.map((line) => (
                 <p class="text-muted mb-4 last:mb-0">{line}</p>
@@ -65,34 +114,58 @@ const toIssuerAnchor = (issuer: string) => {
                   </div>
                 )}
 
-              {(project.repository || project.demo) && (
+              {(visibility === "private" ||
+                (visibility === "opensrc" && (project.repository || project.demo)) ||
+                (visibility === "public" && project.demo)) && (
                 <div class="flex flex-wrap gap-4 mt-1">
-                  {project.repository && (
+                  {visibility === "private" && (
+                    <>
+                      {project.caseStudy ? (
+                        <a
+                          class="text-primary font-extrabold hover:text-text hover:underline hover:underline-offset-4"
+                          href={project.caseStudy}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Case Study
+                        </a>
+                      ) : null}
+                      <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-[0.7rem] font-semibold leading-none text-slate-600 shadow-sm">
+                        <svg aria-hidden="true" class="size-3 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3.5" y="7" width="9" height="7.5" rx="1.5" />
+                          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+                        </svg>
+                        Source Protected
+                      </span>
+                    </>
+                  )}
+                  {visibility === "opensrc" && project.repository && (
                     <a
                       class="text-primary font-extrabold hover:text-text hover:underline hover:underline-offset-4"
                       href={project.repository}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Source code
+                      GitHub
                     </a>
                   )}
 
-                  {project.demo && (
+                  {visibility !== "private" && project.demo && (
                     <a
                       class="text-primary font-extrabold hover:text-text hover:underline hover:underline-offset-4"
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Live demo
+                      Live Demo
                     </a>
                   )}
                 </div>
               )}
             </div>
           </article>
-        ))
+          );
+        })
       }
     </div>
   </div>

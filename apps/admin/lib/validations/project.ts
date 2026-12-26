@@ -5,12 +5,18 @@ export const projectSchema = z.object({
   role: z.string().trim().min(1, "Role is required"),
   description: z.string().optional(),
   technologies: z.string().optional(),
+  visibility: z.enum(["opensrc", "public", "private"]),
   repository_url: z
     .string()
     .url("Enter a valid URL")
     .or(z.literal(""))
     .optional(),
   demo_url: z
+    .string()
+    .url("Enter a valid URL")
+    .or(z.literal(""))
+    .optional(),
+  case_study_url: z
     .string()
     .url("Enter a valid URL")
     .or(z.literal(""))
